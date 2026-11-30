@@ -28,7 +28,7 @@ final class ValidateCommand extends Command
 
     public function handle(): int
     {
-        $result = $this->runMelange(['validate', '--format', 'json']);
+        $result = $this->runMelange(['validate', '--format', 'json', '--schema', $this->melangeSchema()]);
 
         if (!$result->successful()) {
             $this->components->error($this->melangeError($result));

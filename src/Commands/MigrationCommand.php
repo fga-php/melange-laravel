@@ -10,6 +10,7 @@ use Illuminate\Console\Command;
 use Override;
 
 use function base_path;
+use function config;
 use function is_string;
 use function trim;
 
@@ -31,6 +32,12 @@ final class MigrationCommand extends Command
     public function handle(): int
     {
         $common = ['generate', 'migration', '--format', 'single', '--schema', $this->melangeSchema()];
+
+        $databaseSchema = config('fga.database_schema');
+        if (is_string($databaseSchema) && $databaseSchema !== '') {
+            $common[] = '--db-schema';
+            $common[] = $databaseSchema;
+        }
 
         $gitRef = $this->option('git-ref');
         if (is_string($gitRef) && $gitRef !== '') {

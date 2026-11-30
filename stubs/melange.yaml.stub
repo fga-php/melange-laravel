@@ -1,0 +1,4 @@
+# Melange reads the OpenFGA schema from this file.
+# The artisan commands pass the Laravel database connection explicitly, so no
+# database URL is needed here.
+schema: melange/schema.fga

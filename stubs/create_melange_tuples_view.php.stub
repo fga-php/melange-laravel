@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Support\Facades\DB;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        DB::unprepared(<<<'SQL'
+            -- Map your domain tables to tuples. This example assumes a documents
+            -- table with an id and an owner_id; replace it with your own view.
+            CREATE VIEW melange_tuples AS
+            SELECT
+                'user' AS subject_type,
+                owner_id::text AS subject_id,
+                'owner' AS relation,
+                'document' AS object_type,
+                id::text AS object_id
+            FROM documents
+            SQL);
+    }
+
+    public function down(): void
+    {
+        DB::unprepared('DROP VIEW IF EXISTS melange_tuples');
+    }
+};

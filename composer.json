@@ -1,0 +1,102 @@
+{
+    "name": "fga-php/melange-laravel",
+    "description": "Laravel integration for the FGA Melange PostgreSQL authorization engine.",
+    "type": "library",
+    "license": "proprietary",
+    "keywords": [
+        "fga",
+        "authorization",
+        "openfga",
+        "zanzibar",
+        "melange",
+        "laravel"
+    ],
+    "require": {
+        "php": "~8.5.0 || ~8.6.0",
+        "fga-php/fga": "^0.1",
+        "fga-php/melange": "^0.1",
+        "illuminate/cache": "^12.0 || ^13.0",
+        "illuminate/config": "^12.0 || ^13.0",
+        "illuminate/console": "^12.0 || ^13.0",
+        "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/database": "^12.0 || ^13.0",
+        "illuminate/process": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0"
+    },
+    "require-dev": {
+        "carthage-software/mago": "1.61.0",
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^12.0 || ^13.0",
+        "rector/rector": "2.9.2"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../fga",
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "fga-php/fga": "0.1.0"
+                }
+            }
+        },
+        {
+            "type": "path",
+            "url": "../melange",
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "fga-php/melange": "0.1.0"
+                }
+            }
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Fga\\Melange\\Laravel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Fga\\Melange\\Laravel\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "fmt": "mago fmt",
+        "fmt:check": "mago fmt --check",
+        "lint": "mago lint --minimum-fail-level warning",
+        "analyze": "mago analyze --minimum-fail-level warning",
+        "guard": "mago guard",
+        "rector": "rector process --dry-run --no-progress-bar",
+        "rector:fix": "rector process --no-progress-bar",
+        "validate": "composer validate --strict",
+        "qa": [
+            "@validate",
+            "@fmt:check",
+            "@lint",
+            "@analyze",
+            "@guard",
+            "@rector",
+            "@test"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Fga\\Melange\\Laravel\\MelangeServiceProvider"
+            ]
+        },
+        "branch-alias": {
+            "dev-main": "0.1.x-dev"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "carthage-software/mago": true
+        },
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

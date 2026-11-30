@@ -1,0 +1,77 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Fga\Melange\Laravel\Commands\Concerns;
+
+use Illuminate\Contracts\Process\ProcessResult;
+use Illuminate\Support\Facades\Process;
+
+use function base_path;
+use function config;
+use function escapeshellarg;
+use function implode;
+use function is_file;
+use function is_string;
+use function trim;
+
+/**
+ * Run the Melange CLI with the package configuration.
+ */
+trait InteractsWithMelange
+{
+    /**
+     * @param list<string> $arguments
+     */
+    protected function runMelange(array $arguments): ProcessResult
+    {
+        $command = [escapeshellarg($this->melangeBinary())];
+
+        foreach ($arguments as $argument) {
+            $command[] = escapeshellarg($argument);
+        }
+
+        $config = $this->melangeConfig();
+        if ($config !== null) {
+            $command[] = '--config';
+            $command[] = escapeshellarg($config);
+        }
+
+        $command[] = '--no-update-check';
+
+        return Process::path(base_path())->timeout(120)->run(implode(' ', $command));
+    }
+
+    protected function melangeBinary(): string
+    {
+        $binary = config('fga.melange.binary');
+
+        return is_string($binary) && $binary !== '' ? $binary : 'melange';
+    }
+
+    protected function melangeSchema(): string
+    {
+        $schema = config('fga.melange.schema');
+
+        return is_string($schema) ? $schema : base_path('melange/schema.fga');
+    }
+
+    protected function melangeConfig(): ?string
+    {
+        $config = config('fga.melange.config');
+
+        return is_string($config) && is_file($config) ? $config : null;
+    }
+
+    protected function melangeError(ProcessResult $result): string
+    {
+        $error = trim($result->errorOutput());
+        if ($error !== '') {
+            return $error;
+        }
+
+        $output = trim($result->output());
+
+        return $output !== '' ? $output : 'The Melange command failed.';
+    }
+}

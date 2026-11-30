@@ -1,0 +1,134 @@
+php-version = "8.5"
+
+[source]
+paths = ["src", "tests"]
+includes = ["vendor", "../fga/src", "../melange/src"]
+excludes = ["var", ".composer-cache"]
+
+[formatter]
+preset = "default"
+
+[linter]
+integrations = ["php-unit"]
+
+[linter.rules]
+ambiguous-function-call = { enabled = true }
+ambiguous-constant-access = { enabled = true }
+no-fully-qualified-global-function = { enabled = true, namespaced = true }
+no-fully-qualified-global-constant = { enabled = true }
+no-fully-qualified-global-class-like = { enabled = true }
+no-redundant-use = { enabled = true }
+single-class-per-file = { enabled = true }
+excessive-parameter-list = { threshold = 9 }
+excessive-nesting = { threshold = 5 }
+cyclomatic-complexity = { threshold = 48 }
+too-many-methods = { enabled = false }
+literal-named-argument = { enabled = false }
+halstead = { enabled = false }
+assertion-style = { exclude = ["tests/"] }
+no-literal-password = { exclude = ["tests/"] }
+
+[analyzer]
+strict-list-index-checks = true
+find-unused-parameters = true
+find-unused-expressions = true
+find-unused-definitions = true
+check-missing-type-hints = true
+trust-existence-checks = false
+excludes = ["tests/"]
+ignore = [
+    "mixed-assignment",
+    "redundant-type-comparison",
+    "impossible-condition",
+]
+
+[guard]
+mode = "default"
+
+[[guard.structural.rules]]
+on = "Fga\\Melange\\Laravel\\Exceptions\\**"
+not-on = "Fga\\Melange\\Laravel\\Exceptions\\LaravelException"
+target = "class"
+must-be-final = true
+must-implement = "Fga\\Exceptions\\FgaException"
+reason = "Laravel exceptions are final and implement the FGA marker interface."
+
+[[guard.structural.rules]]
+on = "Fga\\Melange\\Laravel\\Facades\\**"
+target = "class"
+must-be-final = true
+reason = "Facades are final."
+
+[[guard.structural.rules]]
+on = "Fga\\Melange\\Laravel\\Commands\\**"
+not-on = "Fga\\Melange\\Laravel\\Commands\\Concerns\\**"
+target = "class"
+must-be-final = true
+must-be-named = "*Command"
+must-extend = "Illuminate\\Console\\Command"
+reason = "Commands are final and named *Command."
+
+[[guard.structural.rules]]
+on = "Fga\\Melange\\Laravel\\Commands\\Concerns\\**"
+must-be = ["trait"]
+reason = "Command concerns are traits."
+
+[[guard.structural.rules]]
+on = "Fga\\Melange\\Laravel\\Policies\\**"
+not-on = "Fga\\Melange\\Laravel\\Policies\\FgaPolicy"
+target = "class"
+must-be-final = true
+must-extend = "Fga\\Melange\\Laravel\\Policies\\FgaPolicy"
+reason = "Application policies extend the FGA policy base."
+
+[[guard.structural.rules]]
+on = "Fga\\Melange\\Laravel\\Policies\\FgaPolicy"
+target = "class"
+must-be-abstract = true
+reason = "The FGA policy base is abstract."
+
+[[guard.structural.rules]]
+on = "Fga\\Melange\\Laravel\\MelangeServiceProvider"
+target = "class"
+must-be-final = true
+must-extend = "Illuminate\\Support\\ServiceProvider"
+reason = "The service provider is final."
+
+[[guard.structural.rules]]
+on = "Fga\\Melange\\Laravel\\FgaManager"
+target = "class"
+must-be-final = true
+reason = "The FGA manager is final."
+
+[guard.perimeter]
+layering = ["Fga", "Fga\\Melange", "Fga\\Melange\\Laravel"]
+layering-reason = "The Laravel bridge may depend on both packages, never the reverse."
+
+[[guard.perimeter.rules]]
+namespace = "Fga\\Melange\\Laravel\\"
+permit = [
+    "@self",
+    "@native",
+    "Fga\\**",
+    "Illuminate\\**",
+    "PDO",
+    "PDOException",
+    "PHPUnit\\**",
+    "config_path",
+    "base_path",
+    "app_path",
+    "database_path",
+    "app",
+    "config",
+    "class_basename",
+]
+reason = "The Laravel bridge integrates FGA with Laravel."
+
+[[guard.perimeter.rules]]
+namespace = "Fga\\Melange\\Laravel\\Tests\\"
+permit = ["@all"]
+
+[[guard.perimeter.restrictions]]
+dependency = "PHPUnit\\**"
+allow-from = ["Fga\\Melange\\Laravel\\Testing\\", "Fga\\Melange\\Laravel\\Tests\\"]
+reason = "PHPUnit is only allowed in testing utilities and tests."

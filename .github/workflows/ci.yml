@@ -1,0 +1,241 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      fga_php_ref:
+        description: fga-php/fga branch, tag, or SHA
+        required: false
+        default: main
+      melange_ref:
+        description: fga-php/melange branch, tag, or SHA
+        required: false
+        default: main
+  schedule:
+    - cron: "0 6 * * 1"
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  GITHUB_TOKEN: ${{ github.token }}
+  COMPOSER_CACHE_DIR: ${{ github.workspace }}/melange-laravel/.composer-cache
+  FGA_PHP_REF: ${{ (github.event_name == 'schedule' && 'main') || inputs.fga_php_ref || vars.FGA_PHP_REF || 'main' }}
+  MELANGE_REF: ${{ (github.event_name == 'schedule' && 'main') || inputs.melange_ref || vars.MELANGE_REF || 'main' }}
+
+jobs:
+  quality:
+    name: ${{ matrix.check }} (PHP 8.5)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        check:
+          - fmt-check
+          - lint
+          - analyze
+          - guard
+          - rector
+    steps:
+      - name: Checkout FGA PHP
+        uses: actions/checkout@v7
+        with:
+          repository: fga-php/fga
+          ref: ${{ env.FGA_PHP_REF }}
+          path: fga
+      - name: Checkout FGA Melange
+        uses: actions/checkout@v7
+        with:
+          repository: fga-php/melange
+          ref: ${{ env.MELANGE_REF }}
+          path: melange
+      - name: Checkout FGA Melange Laravel
+        uses: actions/checkout@v7
+        with:
+          path: melange-laravel
+      - uses: extractions/setup-just@v3
+        with:
+          just-version: 1.59.0
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          extensions: intl, mbstring, pdo_pgsql, zip, bcmath, sockets
+          coverage: none
+          ini-values: memory_limit=-1, error_reporting=-1, display_errors=On, date.timezone=UTC
+          tools: composer:v2
+      - uses: actions/cache@v4
+        with:
+          path: melange-laravel/.composer-cache
+          key: composer-${{ runner.os }}-php8.5-${{ hashFiles('melange-laravel/composer.json') }}
+          restore-keys: |
+            composer-${{ runner.os }}-php8.5-
+      - run: just ${{ matrix.check }}
+        working-directory: melange-laravel
+
+  test:
+    name: Test (PHP ${{ matrix.php }}, ${{ matrix.deps }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php:
+          - "8.5"
+          - "8.6"
+        deps:
+          - prefer-stable
+          - prefer-lowest
+    steps:
+      - name: Checkout FGA PHP
+        uses: actions/checkout@v7
+        with:
+          repository: fga-php/fga
+          ref: ${{ env.FGA_PHP_REF }}
+          path: fga
+      - name: Checkout FGA Melange
+        uses: actions/checkout@v7
+        with:
+          repository: fga-php/melange
+          ref: ${{ env.MELANGE_REF }}
+          path: melange
+      - name: Checkout FGA Melange Laravel
+        uses: actions/checkout@v7
+        with:
+          path: melange-laravel
+      - name: Record sibling revisions
+        run: |
+          echo "fga-php revision $(git -C fga rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          echo "melange revision $(git -C melange rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: extractions/setup-just@v3
+        with:
+          just-version: 1.59.0
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: intl, mbstring, pdo_pgsql, zip, bcmath, sockets
+          coverage: none
+          ini-values: memory_limit=-1, error_reporting=-1, display_errors=On, date.timezone=UTC
+          tools: composer:v2
+      - uses: actions/cache@v4
+        with:
+          path: melange-laravel/.composer-cache
+          key: composer-${{ runner.os }}-php${{ matrix.php }}-${{ hashFiles('melange-laravel/composer.json') }}
+          restore-keys: |
+            composer-${{ runner.os }}-php${{ matrix.php }}-
+      - run: just test ${{ matrix.deps }}
+        working-directory: melange-laravel
+      - name: Record resolved dependencies
+        if: always()
+        working-directory: melange-laravel
+        run: |
+          {
+            echo '```'
+            composer show --direct || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  validate:
+    name: Composer validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout FGA PHP
+        uses: actions/checkout@v7
+        with:
+          repository: fga-php/fga
+          ref: ${{ env.FGA_PHP_REF }}
+          path: fga
+      - name: Checkout FGA Melange
+        uses: actions/checkout@v7
+        with:
+          repository: fga-php/melange
+          ref: ${{ env.MELANGE_REF }}
+          path: melange
+      - name: Checkout FGA Melange Laravel
+        uses: actions/checkout@v7
+        with:
+          path: melange-laravel
+      - uses: extractions/setup-just@v3
+        with:
+          just-version: 1.59.0
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          coverage: none
+          tools: composer:v2
+      - run: just validate
+        working-directory: melange-laravel
+
+  coverage:
+    name: Coverage (PHP 8.5)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout FGA PHP
+        uses: actions/checkout@v7
+        with:
+          repository: fga-php/fga
+          ref: ${{ env.FGA_PHP_REF }}
+          path: fga
+      - name: Checkout FGA Melange
+        uses: actions/checkout@v7
+        with:
+          repository: fga-php/melange
+          ref: ${{ env.MELANGE_REF }}
+          path: melange
+      - name: Checkout FGA Melange Laravel
+        uses: actions/checkout@v7
+        with:
+          path: melange-laravel
+      - uses: extractions/setup-just@v3
+        with:
+          just-version: 1.59.0
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          extensions: intl, mbstring, pdo_pgsql, zip, bcmath, sockets
+          coverage: pcov
+          ini-values: memory_limit=-1, error_reporting=-1, display_errors=On, date.timezone=UTC
+          tools: composer:v2
+      - uses: actions/cache@v4
+        with:
+          path: melange-laravel/.composer-cache
+          key: composer-${{ runner.os }}-php8.5-${{ hashFiles('melange-laravel/composer.json') }}
+          restore-keys: |
+            composer-${{ runner.os }}-php8.5-
+      - run: just coverage
+        working-directory: melange-laravel
+
+  justfile:
+    name: Justfile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: extractions/setup-just@v3
+        with:
+          just-version: 1.59.0
+      - run: just just-check
+
+  qa:
+    name: QA
+    needs:
+      - quality
+      - test
+      - validate
+      - coverage
+      - justfile
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check matrix results
+        run: |
+          [[ "${{ needs.quality.result }}" == "success" ]]
+          [[ "${{ needs.test.result }}" == "success" ]]
+          [[ "${{ needs.validate.result }}" == "success" ]]
+          [[ "${{ needs.coverage.result }}" == "success" ]]
+          [[ "${{ needs.justfile.result }}" == "success" ]]

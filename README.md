@@ -190,6 +190,10 @@ return [
 merges automatically. The generated `Relations` class carries type-safe
 constants and the exact accessible function names.
 
+With a custom `database_schema`, include it in the connection's `search_path`
+(for example `'search_path' => 'authz,public'` in `config/database.php`): the
+generated function bodies resolve `melange_tuples` through the search path.
+
 ## Testing
 
 Swap the checker for the in-memory fake:

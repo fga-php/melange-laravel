@@ -3,7 +3,7 @@
 Laravel integration for [Melange](https://melange.sh), the PostgreSQL-native
 authorization engine that compiles OpenFGA schemas into SQL functions.
 
-The package wires a `MelangeChecker` into Laravel, adds a facade, model traits,
+The package wires a `Melange\Checker` into Laravel, adds a facade, model traits,
 policies, gates, an access-filtering query scope, and Artisan commands for the
 Melange workflow. There is no separate authorization service and no tuple
 synchronization: permissions come from a `melange_tuples` view over your tables.
@@ -61,7 +61,7 @@ Fga::check('user:alice', 'can_read', $document);
 Models, `ObjectRef` instances, and `"type:id"` strings are accepted on both
 sides of the check. A denied permission returns `false`; errors such as a
 missing view or an unexposed relation throw typed exceptions from
-`Fga\Exceptions`.
+`Fga\FgaException`.
 
 ### Model identity
 
@@ -135,7 +135,7 @@ function names and use the faster inlined form when available.
 ### Bulk checks
 
 ```php
-use Fga\Data\CheckRequest;
+use Fga\CheckRequest;
 
 $results = Fga::checkBulk([
     new CheckRequest($user->fgaObject(), 'can_read', $document->fgaObject()),

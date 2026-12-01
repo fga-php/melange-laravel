@@ -2,7 +2,7 @@
     "name": "fga-php/melange-laravel",
     "description": "Laravel integration for the FGA Melange PostgreSQL authorization engine.",
     "type": "library",
-    "license": "proprietary",
+    "license": "MIT",
     "keywords": [
         "fga",
         "authorization",

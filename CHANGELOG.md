@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
+- Relicensed the package under the MIT License.
 - Renamed the namespace from `Fga\Melange\Laravel` to `Melange\Laravel`.
 - Kept Laravel's conventional layout (`Facades`, `Concerns`, `Policies`,
   `Exceptions`, `Commands`) while replacing the static support helpers with

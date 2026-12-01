@@ -213,4 +213,4 @@ PostgreSQL when the fake is installed.
 
 ## License
 
-Proprietary. All rights reserved. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).

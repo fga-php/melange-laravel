@@ -18,7 +18,7 @@ permissions:
 
 env:
   GITHUB_TOKEN: ${{ github.token }}
-  COMPOSER_CACHE_DIR: ${{ github.workspace }}/melange-laravel/.composer-cache
+  COMPOSER_CACHE_DIR: ${{ github.workspace }}/.composer-cache
 
 jobs:
   quality:
@@ -36,8 +36,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-        with:
-          path: melange-laravel
       - uses: extractions/setup-just@v3
         with:
           just-version: 1.59.0
@@ -50,12 +48,11 @@ jobs:
           tools: composer:v2
       - uses: actions/cache@v4
         with:
-          path: melange-laravel/.composer-cache
-          key: composer-${{ runner.os }}-php8.5-${{ hashFiles('melange-laravel/composer.json') }}
+          path: .composer-cache
+          key: composer-${{ runner.os }}-php8.5-${{ hashFiles('composer.json') }}
           restore-keys: |
             composer-${{ runner.os }}-php8.5-
       - run: just ${{ matrix.check }}
-        working-directory: melange-laravel
 
   test:
     name: Test (PHP ${{ matrix.php }}, ${{ matrix.deps }})
@@ -72,8 +69,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-        with:
-          path: melange-laravel
       - uses: extractions/setup-just@v3
         with:
           just-version: 1.59.0
@@ -86,15 +81,13 @@ jobs:
           tools: composer:v2
       - uses: actions/cache@v4
         with:
-          path: melange-laravel/.composer-cache
-          key: composer-${{ runner.os }}-php${{ matrix.php }}-${{ hashFiles('melange-laravel/composer.json') }}
+          path: .composer-cache
+          key: composer-${{ runner.os }}-php${{ matrix.php }}-${{ hashFiles('composer.json') }}
           restore-keys: |
             composer-${{ runner.os }}-php${{ matrix.php }}-
       - run: just test ${{ matrix.deps }}
-        working-directory: melange-laravel
       - name: Record resolved dependencies
         if: always()
-        working-directory: melange-laravel
         run: |
           {
             echo '```'
@@ -108,8 +101,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-        with:
-          path: melange-laravel
       - uses: extractions/setup-just@v3
         with:
           just-version: 1.59.0
@@ -119,7 +110,6 @@ jobs:
           coverage: none
           tools: composer:v2
       - run: just validate
-        working-directory: melange-laravel
 
   coverage:
     name: Coverage (PHP 8.5)
@@ -127,8 +117,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-        with:
-          path: melange-laravel
       - uses: extractions/setup-just@v3
         with:
           just-version: 1.59.0
@@ -141,12 +129,11 @@ jobs:
           tools: composer:v2
       - uses: actions/cache@v4
         with:
-          path: melange-laravel/.composer-cache
-          key: composer-${{ runner.os }}-php8.5-${{ hashFiles('melange-laravel/composer.json') }}
+          path: .composer-cache
+          key: composer-${{ runner.os }}-php8.5-${{ hashFiles('composer.json') }}
           restore-keys: |
             composer-${{ runner.os }}-php8.5-
       - run: just coverage
-        working-directory: melange-laravel
 
   justfile:
     name: Justfile

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Fga\Melange\Laravel\Commands;
+namespace Melange\Laravel\Commands;
 
-use Fga\Data\ObjectRef;
-use Fga\Melange\Laravel\Facades\Fga;
-use Fga\Melange\Laravel\Support\TraceRenderer;
+use Fga\ObjectRef;
 use Illuminate\Console\Command;
 use InvalidArgumentException;
+use Melange\Laravel;
+use Melange\Laravel\Facades\Fga;
 use Override;
 
 use function is_numeric;
@@ -56,7 +56,7 @@ final class ExplainCommand extends Command
         $maxNodes = $this->option('max-nodes');
         $trace = Fga::explain($subject, $relation, $object, is_numeric($maxNodes) ? (int) $maxNodes : null);
 
-        $this->line($this->option('json') ? TraceRenderer::json($trace) : TraceRenderer::render($trace));
+        $this->line($this->option('json') ? Laravel\trace_json($trace) : Laravel\render_trace($trace));
 
         return self::SUCCESS;
     }

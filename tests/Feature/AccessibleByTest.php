@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Fga\Melange\Laravel\Tests\Feature;
+namespace Melange\Laravel\Tests\Feature;
 
-use Fga\Data\AccessSet;
-use Fga\Melange\Laravel\Facades\Fga;
-use Fga\Melange\Laravel\Tests\Fixtures\Document;
-use Fga\Melange\Laravel\Tests\Fixtures\User;
-use Fga\Melange\Laravel\Tests\TestCase;
+use Fga\AccessSet;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Melange\Laravel\Facades\Fga;
+use Melange\Laravel\Tests\Fixtures\Document;
+use Melange\Laravel\Tests\Fixtures\User;
+use Melange\Laravel\Tests\TestCase;
 
 final class AccessibleByTest extends TestCase
 {

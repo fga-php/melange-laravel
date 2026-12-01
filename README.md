@@ -51,7 +51,7 @@ generated SQL is reviewed with the rest of your code.
 ### The facade
 
 ```php
-use Fga\Melange\Laravel\Facades\Fga;
+use Melange\Laravel\Facades\Fga;
 
 Fga::check($user, 'can_read', $document);
 Fga::check($user, 'can_read', 'document:123');
@@ -68,7 +68,7 @@ missing view or an unexposed relation throw typed exceptions from
 Add the trait to models that participate in authorization:
 
 ```php
-use Fga\Melange\Laravel\Concerns\HasFgaIdentity;
+use Melange\Laravel\Concerns\HasFgaIdentity;
 
 final class Document extends Model
 {
@@ -82,7 +82,7 @@ object ID. Override `fgaType()` when the type name differs.
 ### Policies
 
 ```php
-use Fga\Melange\Laravel\Policies\FgaPolicy;
+use Melange\Laravel\Policies\FgaPolicy;
 
 final class DocumentPolicy extends FgaPolicy
 {
@@ -188,7 +188,8 @@ return [
 
 `fga:generate` writes `config/fga-generated.php`, which the service provider
 merges automatically. The generated `Relations` class carries type-safe
-constants and the exact accessible function names.
+constants and the exact accessible function names. The CLI JSON is validated
+with PSL Json and Type.
 
 With a custom `database_schema`, include it in the connection's `search_path`
 (for example `'search_path' => 'authz,public'` in `config/database.php`): the
@@ -199,7 +200,7 @@ generated function bodies resolve `melange_tuples` through the search path.
 Swap the checker for the in-memory fake:
 
 ```php
-use Fga\Melange\Laravel\Facades\Fga;
+use Melange\Laravel\Facades\Fga;
 
 Fga::fake()->allow($user->fgaObject(), 'can_read', $document->fgaObject());
 

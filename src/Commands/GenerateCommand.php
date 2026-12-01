@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Fga\Melange\Laravel\Commands;
+namespace Melange\Laravel\Commands;
 
-use Fga\Melange\Laravel\Commands\Concerns\InteractsWithMelange;
-use Fga\Melange\Laravel\Support\RelationGenerator;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
-use InvalidArgumentException;
+use Melange\Laravel;
+use Melange\Laravel\Commands\Concerns\InteractsWithMelange;
 use Override;
+use Psl\Json;
+use Psl\Type;
+use Throwable;
 
 use function base_path;
 use function config;
 use function dirname;
-use function is_array;
 use function is_string;
-use function json_decode;
 use function rtrim;
 use function trim;
 
@@ -43,9 +43,11 @@ final class GenerateCommand extends Command
             return self::FAILURE;
         }
 
-        $decoded = json_decode(trim($result->output()), true);
-        if (!is_array($decoded)) {
-            $this->components->error('Melange returned invalid JSON.');
+        try {
+            $decoded = Json\decode(trim($result->output()));
+            $report = Type\dict(Type\string(), Type\mixed())->assert($decoded);
+        } catch (Throwable $exception) {
+            $this->components->error('Melange returned invalid JSON: ' . $exception->getMessage());
 
             return self::FAILURE;
         }
@@ -53,13 +55,7 @@ final class GenerateCommand extends Command
         $namespace = config('fga.generate.namespace');
         $namespace = is_string($namespace) ? rtrim($namespace, '\\') : 'App\\FGA\\Generated';
 
-        try {
-            $generated = RelationGenerator::generate($decoded, $namespace);
-        } catch (InvalidArgumentException $exception) {
-            $this->components->error($exception->getMessage());
-
-            return self::FAILURE;
-        }
+        $generated = Laravel\generate_relations($report, $namespace);
 
         $directory = config('fga.generate.path');
         $directory = is_string($directory) ? $directory : base_path('app/FGA/Generated');

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Fga\Melange\Laravel\Exceptions;
+namespace Melange\Laravel\Exceptions;
 
-use Fga\Exceptions\FgaException;
+use Fga\FgaException;
 use RuntimeException;
 
 /**

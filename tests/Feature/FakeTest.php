@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Fga\Melange\Laravel\Tests\Feature;
+namespace Melange\Laravel\Tests\Feature;
 
-use Fga\Data\ObjectRef;
-use Fga\Melange\Laravel\Facades\Fga;
-use Fga\Melange\Laravel\Tests\Fixtures\Document;
-use Fga\Melange\Laravel\Tests\Fixtures\User;
-use Fga\Melange\Laravel\Tests\TestCase;
+use Fga\ObjectRef;
 use Illuminate\Support\Facades\Gate;
+use Melange\Laravel\Facades\Fga;
+use Melange\Laravel\Tests\Fixtures\Document;
+use Melange\Laravel\Tests\Fixtures\User;
+use Melange\Laravel\Tests\TestCase;
 
 final class FakeTest extends TestCase
 {

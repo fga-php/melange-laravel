@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Fga\Melange\Laravel\Commands;
+namespace Melange\Laravel\Commands;
 
-use Fga\Data\ObjectRef;
-use Fga\Data\Page;
-use Fga\Melange\Laravel\Facades\Fga;
+use Fga\ObjectRef;
+use Fga\Page;
 use Illuminate\Console\Command;
 use InvalidArgumentException;
+use Melange\Laravel\Facades\Fga;
 use Override;
 
 use function is_numeric;

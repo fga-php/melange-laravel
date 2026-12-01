@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Fga\Melange\Laravel\Commands;
+namespace Melange\Laravel\Commands;
 
-use Fga\Melange\Laravel\Commands\Concerns\InteractsWithMelange;
-use Fga\Melange\Laravel\Support\MigrationFile;
 use Illuminate\Console\Command;
+use Melange\Laravel;
+use Melange\Laravel\Commands\Concerns\InteractsWithMelange;
 use Override;
 
 use function base_path;
@@ -66,10 +66,10 @@ final class MigrationCommand extends Command
         }
 
         $name = $this->option('name');
-        $path = MigrationFile::write(
+        $path = Laravel\write_migration(
             base_path('database/migrations'),
             is_string($name) && $name !== '' ? $name : 'melange',
-            MigrationFile::render($up->output(), $down->output()),
+            Laravel\render_migration($up->output(), $down->output()),
         );
 
         $this->components->info('Generated ' . $path);

@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Fga\Melange\Laravel\Concerns;
+namespace Melange\Laravel\Concerns;
 
-use Fga\Data\ObjectRef;
-use Fga\Melange\Laravel\FgaManager;
+use Fga;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Melange\Laravel\FgaManager;
 
 use function app;
 use function class_basename;
@@ -23,9 +23,9 @@ use function sprintf;
  */
 trait HasFgaIdentity
 {
-    public function fgaObject(): ObjectRef
+    public function fgaObject(): Fga\ObjectRef
     {
-        return ObjectRef::of($this->fgaType(), (string) $this->getKey());
+        return Fga\ObjectRef::of($this->fgaType(), (string) $this->getKey());
     }
 
     public function fgaType(): string
@@ -39,7 +39,7 @@ trait HasFgaIdentity
      */
     public function scopeAccessibleBy(
         Builder $query,
-        Authenticatable|Model|ObjectRef|string $subject,
+        Authenticatable|Model|Fga\ObjectRef|string $subject,
         string $relation,
     ): Builder {
         $set = app(FgaManager::class)->accessSet($subject, $relation, $this->fgaType());

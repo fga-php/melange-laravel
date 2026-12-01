@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Fga\Melange\Laravel\Tests\Fixtures;
+namespace Melange\Laravel\Tests\Fixtures;
 
-use Fga\Melange\Laravel\Concerns\HasFgaIdentity;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Melange\Laravel\Concerns\HasFgaIdentity;
 use Override;
 
 final class User extends Authenticatable

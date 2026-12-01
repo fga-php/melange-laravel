@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Fga\Melange\Laravel\Facades;
+namespace Melange\Laravel\Facades;
 
-use Fga\Contracts\Checker;
-use Fga\Data\AccessSet;
-use Fga\Data\CheckRequest;
-use Fga\Data\ContextualTuple;
-use Fga\Data\ListResult;
-use Fga\Data\ObjectRef;
-use Fga\Data\Page;
-use Fga\Data\Trace;
-use Fga\Data\UsersetTree;
-use Fga\Melange\Laravel\FgaManager;
-use Fga\Testing\FakeChecker;
+use Fga\AccessSet;
+use Fga\Checker;
+use Fga\CheckRequest;
+use Fga\ContextualTuple;
+use Fga\FakeChecker;
+use Fga\ListResult;
+use Fga\ObjectRef;
+use Fga\Page;
+use Fga\Trace;
+use Fga\UsersetTree;
 use Illuminate\Support\Facades\Facade;
+use Melange\Laravel\FgaManager;
 use Override;
 
 /**

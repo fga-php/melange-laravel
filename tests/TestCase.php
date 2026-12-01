@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Fga\Melange\Laravel\Tests;
+namespace Melange\Laravel\Tests;
 
-use Fga\Melange\Laravel\MelangeServiceProvider;
+use Melange\Laravel\MelangeServiceProvider;
 use Orchestra\Testbench\TestCase as OrchestraTestCase;
 use Override;
 

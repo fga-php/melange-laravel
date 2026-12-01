@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Fga\Melange\Laravel\Tests\Feature\Commands;
+namespace Melange\Laravel\Tests\Feature\Commands;
 
-use Fga\Data\ObjectRef;
-use Fga\Data\Trace;
-use Fga\Data\TraceNode;
-use Fga\Melange\Laravel\Facades\Fga;
+use Fga\ObjectRef;
+use Fga\Trace;
+use Fga\TraceNode;
+use Melange\Laravel\Facades\Fga;
 
 final class ExplainCommandTest extends CommandTestCase
 {

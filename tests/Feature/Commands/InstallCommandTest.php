@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Fga\Melange\Laravel\Tests\Feature\Commands;
+namespace Melange\Laravel\Tests\Feature\Commands;
 
 use Illuminate\Support\Facades\File;
 

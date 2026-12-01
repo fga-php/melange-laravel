@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Fga\Melange\Laravel\Commands;
+namespace Melange\Laravel\Commands;
 
-use Fga\Melange\Laravel\Commands\Concerns\InteractsWithMelange;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
+use Melange\Laravel\Commands\Concerns\InteractsWithMelange;
 use Override;
 
 use function base_path;

@@ -2,15 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Fga\Melange\Laravel\Support;
+namespace Melange\Laravel\Support;
 
 use Illuminate\Support\Str;
-use InvalidArgumentException;
+use Psl\Type;
 
 use function count;
 use function explode;
-use function is_array;
-use function is_string;
 
 /**
  * Normalized relation data from `melange functions --format json`.
@@ -28,33 +26,39 @@ final readonly class RelationReport
         public array $nested,
     ) {}
 
-    /**
-     * @param array<array-key, mixed> $report
-     */
-    public static function fromReport(array $report): self
+    public static function fromReport(mixed $report): self
     {
-        $relations = $report['relations'] ?? [];
-        if (!is_array($relations)) {
-            throw new InvalidArgumentException('The Melange functions report has no relations list.');
-        }
+        $data = Type\shape([
+            'relations' => Type\optional(Type\vec(Type\shape([
+                'type' => Type\string(),
+                'relation' => Type\string(),
+                'functions' => Type\optional(Type\vec(Type\shape([
+                    'kind' => Type\string(),
+                    'public' => Type\optional(Type\bool()),
+                    'name' => Type\optional(Type\string()),
+                ], allowUnknownFields: true))),
+            ], allowUnknownFields: true))),
+        ], allowUnknownFields: true)->assert($report);
 
         $constants = [];
         $accessible = [];
 
-        foreach ($relations as $relation) {
-            if (!is_array($relation)) {
-                continue;
-            }
-
-            $type = $relation['type'] ?? null;
-            $name = $relation['relation'] ?? null;
-
-            if (!is_string($type) || !is_string($name)) {
-                continue;
-            }
+        foreach ($data['relations'] ?? [] as $relation) {
+            $type = $relation['type'];
+            $name = $relation['relation'];
 
             $constants[Str::studly($type . '_' . $name)] = $name;
-            self::collectFunctions($relation, $type, $name, $accessible);
+
+            foreach ($relation['functions'] ?? [] as $function) {
+                if ($function['kind'] !== 'accessible' || ($function['public'] ?? false) !== true) {
+                    continue;
+                }
+
+                $functionName = $function['name'] ?? null;
+                if ($functionName !== null) {
+                    $accessible[$type . '.' . $name] = $functionName;
+                }
+            }
         }
 
         $nested = [];
@@ -66,32 +70,5 @@ final readonly class RelationReport
         }
 
         return new self($constants, $accessible, $nested);
-    }
-
-    /**
-     * @param array<array-key, mixed> $relation
-     * @param array<string, string> $accessible
-     */
-    private static function collectFunctions(array $relation, string $type, string $name, array &$accessible): void
-    {
-        $functions = $relation['functions'] ?? [];
-        if (!is_array($functions)) {
-            return;
-        }
-
-        foreach ($functions as $function) {
-            if (!is_array($function)) {
-                continue;
-            }
-
-            if (($function['kind'] ?? null) !== 'accessible' || ($function['public'] ?? false) !== true) {
-                continue;
-            }
-
-            $functionName = $function['name'] ?? null;
-            if (is_string($functionName)) {
-                $accessible[$type . '.' . $name] = $functionName;
-            }
-        }
     }
 }

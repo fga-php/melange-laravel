@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Fga\Melange\Laravel\Tests\Feature;
+namespace Melange\Laravel\Tests\Feature;
 
-use Fga\Melange\Laravel\Facades\Fga;
-use Fga\Melange\Laravel\Tests\Fixtures\Document;
-use Fga\Melange\Laravel\Tests\Fixtures\DocumentPolicy;
-use Fga\Melange\Laravel\Tests\Fixtures\User;
-use Fga\Melange\Laravel\Tests\TestCase;
+use Melange\Laravel\Facades\Fga;
+use Melange\Laravel\Tests\Fixtures\Document;
+use Melange\Laravel\Tests\Fixtures\DocumentPolicy;
+use Melange\Laravel\Tests\Fixtures\User;
+use Melange\Laravel\Tests\TestCase;
 
 final class PolicyTest extends TestCase
 {

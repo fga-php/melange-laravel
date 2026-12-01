@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Fga\Melange\Laravel\Tests\Feature\Commands;
+namespace Melange\Laravel\Tests\Feature\Commands;
 
-use Fga\Melange\Laravel\Tests\TestCase;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
+use Melange\Laravel\Tests\TestCase;
 
 use function sys_get_temp_dir;
 

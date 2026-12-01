@@ -2,28 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Fga\Melange\Laravel;
+namespace Melange\Laravel;
 
-use Fga\Contracts\AccessFilter;
-use Fga\Contracts\Checker;
-use Fga\Exceptions\UnsupportedOperation;
-use Fga\Melange\Laravel\Commands\CheckCommand;
-use Fga\Melange\Laravel\Commands\ExplainCommand;
-use Fga\Melange\Laravel\Commands\GenerateCommand;
-use Fga\Melange\Laravel\Commands\InstallCommand;
-use Fga\Melange\Laravel\Commands\ListObjectsCommand;
-use Fga\Melange\Laravel\Commands\ListSubjectsCommand;
-use Fga\Melange\Laravel\Commands\MigrationCommand;
-use Fga\Melange\Laravel\Commands\ValidateCommand;
-use Fga\Melange\Laravel\Exceptions\ConfigurationException;
-use Fga\Melange\MelangeChecker;
-use Fga\Melange\MelangeConfig;
+use Fga;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Contracts\Config\Repository;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Database\DatabaseManager;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
+use Melange;
 
 use function app;
 use function array_replace;
@@ -47,14 +35,14 @@ final class MelangeServiceProvider extends ServiceProvider
             $this->mergeConfigFrom($generated, 'fga.generated');
         }
 
-        $this->app->singleton(Checker::class, $this->makeChecker(...));
-        $this->app->alias(Checker::class, 'fga');
+        $this->app->singleton(Fga\Checker::class, $this->makeChecker(...));
+        $this->app->alias(Fga\Checker::class, 'fga');
 
-        $this->app->bind(AccessFilter::class, static function (Application $app): AccessFilter {
-            $checker = $app->make(Checker::class);
+        $this->app->bind(Fga\AccessFilter::class, static function (Application $app): Fga\AccessFilter {
+            $checker = $app->make(Fga\Checker::class);
 
-            if (!$checker instanceof AccessFilter) {
-                throw UnsupportedOperation::create('AccessFilter', $checker::class . ' does not implement it.');
+            if (!$checker instanceof Fga\AccessFilter) {
+                throw Fga\UnsupportedOperation::create('AccessFilter', $checker::class . ' does not implement it.');
             }
 
             return $checker;
@@ -78,32 +66,32 @@ final class MelangeServiceProvider extends ServiceProvider
 
         if ($this->app->runningInConsole()) {
             $this->commands([
-                InstallCommand::class,
-                ValidateCommand::class,
-                MigrationCommand::class,
-                GenerateCommand::class,
-                CheckCommand::class,
-                ExplainCommand::class,
-                ListObjectsCommand::class,
-                ListSubjectsCommand::class,
+                Commands\InstallCommand::class,
+                Commands\ValidateCommand::class,
+                Commands\MigrationCommand::class,
+                Commands\GenerateCommand::class,
+                Commands\CheckCommand::class,
+                Commands\ExplainCommand::class,
+                Commands\ListObjectsCommand::class,
+                Commands\ListSubjectsCommand::class,
             ]);
         }
     }
 
-    private function makeChecker(Application $app): Checker
+    private function makeChecker(Application $app): Fga\Checker
     {
         $config = $app->make(Repository::class);
         $driver = $config->get('fga.driver', 'melange');
 
         if ($driver !== 'melange') {
-            throw ConfigurationException::create('Only the "melange" driver is supported.');
+            throw Exceptions\ConfigurationException::create('Only the "melange" driver is supported.');
         }
 
         $connectionName = $config->get('fga.connection');
         $manager = $app->make('db');
 
         if (!$manager instanceof DatabaseManager) {
-            throw ConfigurationException::create('The database manager is not available.');
+            throw Exceptions\ConfigurationException::create('The database manager is not available.');
         }
 
         $connection = $manager->connection(is_string($connectionName) ? $connectionName : null);
@@ -114,9 +102,9 @@ final class MelangeServiceProvider extends ServiceProvider
         /** @var array<string, string> $accessible */
         $accessible = array_replace(is_array($functions) ? $functions : [], is_array($generated) ? $generated : []);
 
-        return new MelangeChecker(
+        return new Melange\Checker(
             $connection->getPdo(),
-            new MelangeConfig(is_string($schema) ? $schema : '', $accessible),
+            new Melange\Config(is_string($schema) ? $schema : '', $accessible),
         );
     }
 

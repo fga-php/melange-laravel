@@ -29,6 +29,7 @@ assertion-style = { exclude = ["tests/"] }
 no-literal-password = { exclude = ["tests/"] }
 
 [analyzer]
+plugins = ["psl"]
 strict-list-index-checks = true
 find-unused-parameters = true
 find-unused-expressions = true
@@ -46,22 +47,22 @@ ignore = [
 mode = "default"
 
 [[guard.structural.rules]]
-on = "Fga\\Melange\\Laravel\\Exceptions\\**"
-not-on = "Fga\\Melange\\Laravel\\Exceptions\\LaravelException"
+on = "Melange\\Laravel\\Exceptions\\**"
+not-on = "Melange\\Laravel\\Exceptions\\LaravelException"
 target = "class"
 must-be-final = true
-must-implement = "Fga\\Exceptions\\FgaException"
+must-implement = "Fga\\FgaException"
 reason = "Laravel exceptions are final and implement the FGA marker interface."
 
 [[guard.structural.rules]]
-on = "Fga\\Melange\\Laravel\\Facades\\**"
+on = "Melange\\Laravel\\Facades\\**"
 target = "class"
 must-be-final = true
 reason = "Facades are final."
 
 [[guard.structural.rules]]
-on = "Fga\\Melange\\Laravel\\Commands\\**"
-not-on = "Fga\\Melange\\Laravel\\Commands\\Concerns\\**"
+on = "Melange\\Laravel\\Commands\\**"
+not-on = "Melange\\Laravel\\Commands\\Concerns\\**"
 target = "class"
 must-be-final = true
 must-be-named = "*Command"
@@ -69,47 +70,60 @@ must-extend = "Illuminate\\Console\\Command"
 reason = "Commands are final and named *Command."
 
 [[guard.structural.rules]]
-on = "Fga\\Melange\\Laravel\\Commands\\Concerns\\**"
+on = "Melange\\Laravel\\Commands\\Concerns\\**"
 must-be = ["trait"]
 reason = "Command concerns are traits."
 
 [[guard.structural.rules]]
-on = "Fga\\Melange\\Laravel\\Policies\\**"
-not-on = "Fga\\Melange\\Laravel\\Policies\\FgaPolicy"
+on = "Melange\\Laravel\\Concerns\\**"
+must-be = ["trait"]
+reason = "Concerns contains traits only."
+
+[[guard.structural.rules]]
+on = "Melange\\Laravel\\Policies\\**"
+not-on = "Melange\\Laravel\\Policies\\FgaPolicy"
 target = "class"
 must-be-final = true
-must-extend = "Fga\\Melange\\Laravel\\Policies\\FgaPolicy"
+must-extend = "Melange\\Laravel\\Policies\\FgaPolicy"
 reason = "Application policies extend the FGA policy base."
 
 [[guard.structural.rules]]
-on = "Fga\\Melange\\Laravel\\Policies\\FgaPolicy"
+on = "Melange\\Laravel\\Policies\\FgaPolicy"
 target = "class"
 must-be-abstract = true
 reason = "The FGA policy base is abstract."
 
 [[guard.structural.rules]]
-on = "Fga\\Melange\\Laravel\\MelangeServiceProvider"
+on = "Melange\\Laravel\\Support\\**"
+target = "class"
+must-be-final = true
+reason = "Support value objects are final."
+
+[[guard.structural.rules]]
+on = "Melange\\Laravel\\MelangeServiceProvider"
 target = "class"
 must-be-final = true
 must-extend = "Illuminate\\Support\\ServiceProvider"
 reason = "The service provider is final."
 
 [[guard.structural.rules]]
-on = "Fga\\Melange\\Laravel\\FgaManager"
+on = "Melange\\Laravel\\FgaManager"
 target = "class"
 must-be-final = true
 reason = "The FGA manager is final."
 
 [guard.perimeter]
-layering = ["Fga", "Fga\\Melange", "Fga\\Melange\\Laravel"]
+layering = ["Fga", "Melange", "Melange\\Laravel"]
 layering-reason = "The Laravel bridge may depend on both packages, never the reverse."
 
 [[guard.perimeter.rules]]
-namespace = "Fga\\Melange\\Laravel\\"
+namespace = "Melange\\Laravel\\"
 permit = [
     "@self",
     "@native",
     "Fga\\**",
+    "Melange\\**",
+    "Psl\\**",
     "Illuminate\\**",
     "PDO",
     "PDOException",
@@ -125,10 +139,10 @@ permit = [
 reason = "The Laravel bridge integrates FGA with Laravel."
 
 [[guard.perimeter.rules]]
-namespace = "Fga\\Melange\\Laravel\\Tests\\"
+namespace = "Melange\\Laravel\\Tests\\"
 permit = ["@all"]
 
 [[guard.perimeter.restrictions]]
 dependency = "PHPUnit\\**"
-allow-from = ["Fga\\Melange\\Laravel\\Testing\\", "Fga\\Melange\\Laravel\\Tests\\"]
-reason = "PHPUnit is only allowed in testing utilities and tests."
+allow-from = ["Melange\\Laravel\\Tests\\"]
+reason = "PHPUnit is only allowed in tests."

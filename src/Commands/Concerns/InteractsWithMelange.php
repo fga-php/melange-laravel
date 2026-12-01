@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Fga\Melange\Laravel\Commands\Concerns;
+namespace Melange\Laravel\Commands\Concerns;
 
 use Illuminate\Contracts\Process\ProcessResult;
 use Illuminate\Support\Facades\Process;

@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Fga\Melange\Laravel\Commands;
+namespace Melange\Laravel\Commands;
 
-use Fga\Melange\Laravel\Commands\Concerns\InteractsWithMelange;
 use Illuminate\Console\Command;
+use Melange\Laravel\Commands\Concerns\InteractsWithMelange;
 use Override;
+use Psl\Json;
+use Psl\Type;
+use Throwable;
 
-use function is_array;
-use function is_string;
-use function json_decode;
 use function trim;
 
 /**
@@ -36,36 +36,31 @@ final class ValidateCommand extends Command
             return self::FAILURE;
         }
 
-        $decoded = json_decode(trim($result->output()), true);
-        if (!is_array($decoded)) {
-            $this->components->error('Melange returned invalid JSON.');
+        try {
+            $data = Type\shape([
+                'valid' => Type\bool(),
+                'error' => Type\optional(Type\string()),
+                'types' => Type\optional(Type\vec(Type\shape([
+                    'name' => Type\string(),
+                    'relations' => Type\optional(Type\vec(Type\string())),
+                ], allowUnknownFields: true))),
+            ], allowUnknownFields: true)->assert(Json\decode(trim($result->output())));
+        } catch (Throwable $exception) {
+            $this->components->error('Melange returned invalid JSON: ' . $exception->getMessage());
 
             return self::FAILURE;
         }
 
-        if (($decoded['valid'] ?? false) !== true) {
-            $error = $decoded['error'] ?? 'The schema is invalid.';
-            $this->components->error(is_string($error) ? $error : 'The schema is invalid.');
+        if (!$data['valid']) {
+            $this->components->error($data['error'] ?? 'The schema is invalid.');
 
             return self::FAILURE;
         }
 
         $this->components->info('The schema is valid.');
 
-        $types = $decoded['types'] ?? [];
-        if (!is_array($types)) {
-            return self::SUCCESS;
-        }
-
-        foreach ($types as $key => $type) {
-            if (is_string($key)) {
-                $this->line('  - ' . $key);
-                continue;
-            }
-
-            if (is_array($type) && is_string($type['name'] ?? null)) {
-                $this->line('  - ' . $type['name']);
-            }
+        foreach ($data['types'] ?? [] as $type) {
+            $this->line('  - ' . $type['name']);
         }
 
         return self::SUCCESS;

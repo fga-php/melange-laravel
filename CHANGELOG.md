@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Renamed the namespace from `Fga\Melange\Laravel` to `Melange\Laravel`.
+- Kept Laravel's conventional layout (`Facades`, `Concerns`, `Policies`,
+  `Exceptions`, `Commands`) while replacing the static support helpers with
+  Composer-loaded functions in `src/functions.php`.
+- Adopted PSL Json and Type for the CLI reports.
+
 ## [0.1.0] - 2026-11-30
 
 ### Added

@@ -12,7 +12,6 @@
         "laravel"
     ],
     "require": {
-        "php": "~8.5.0 || ~8.6.0",
         "fga-php/fga": "^0.1",
         "fga-php/melange": "^0.1",
         "illuminate/cache": "^12.0 || ^13.0",
@@ -21,7 +20,10 @@
         "illuminate/contracts": "^12.0 || ^13.0",
         "illuminate/database": "^12.0 || ^13.0",
         "illuminate/process": "^12.0 || ^13.0",
-        "illuminate/support": "^12.0 || ^13.0"
+        "illuminate/support": "^12.0 || ^13.0",
+        "php": "~8.5.0 || ~8.6.0",
+        "php-standard-library/json": "^6.4",
+        "php-standard-library/type": "^6.4"
     },
     "require-dev": {
         "carthage-software/mago": "1.61.0",
@@ -53,12 +55,15 @@
     ],
     "autoload": {
         "psr-4": {
-            "Fga\\Melange\\Laravel\\": "src/"
-        }
+            "Melange\\Laravel\\": "src/"
+        },
+        "files": [
+            "src/functions.php"
+        ]
     },
     "autoload-dev": {
         "psr-4": {
-            "Fga\\Melange\\Laravel\\Tests\\": "tests/"
+            "Melange\\Laravel\\Tests\\": "tests/"
         }
     },
     "scripts": {
@@ -84,7 +89,7 @@
     "extra": {
         "laravel": {
             "providers": [
-                "Fga\\Melange\\Laravel\\MelangeServiceProvider"
+                "Melange\\Laravel\\MelangeServiceProvider"
             ]
         },
         "branch-alias": {

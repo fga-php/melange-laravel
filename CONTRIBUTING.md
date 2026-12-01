@@ -43,6 +43,8 @@ just docker test-all
 - Every PHP file starts with `declare(strict_types=1);`.
 - Follow the Mago PER-CS formatter; run `just fmt`.
 - Keep application-facing behavior typed and covered by Testbench tests.
+- Static support helpers are plain functions in `src/functions.php`; value
+  objects and services stay in classes.
 - Use `Process::fake()` for command tests; never call the real CLI.
 - Do not commit `composer.lock`, `vendor/`, `var/`, or `.composer-cache/`.
 

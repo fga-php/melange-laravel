@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Fga\Melange\Laravel\Tests\Feature;
+namespace Melange\Laravel\Tests\Feature;
 
-use Fga\Contracts\AccessFilter;
-use Fga\Contracts\Checker;
-use Fga\Melange\Laravel\FgaManager;
-use Fga\Melange\Laravel\MelangeServiceProvider;
-use Fga\Melange\Laravel\Tests\TestCase;
-use Fga\Melange\MelangeChecker;
+use Fga;
 use Illuminate\Support\Facades\Gate;
+use Melange;
+use Melange\Checker;
+use Melange\Laravel\FgaManager;
+use Melange\Laravel\MelangeServiceProvider;
+use Melange\Laravel\Tests\TestCase;
 
 final class ServiceProviderTest extends TestCase
 {
     public function testItBindsTheCheckerAndItsAliases(): void
     {
-        self::assertInstanceOf(MelangeChecker::class, $this->app->make(Checker::class));
-        self::assertInstanceOf(MelangeChecker::class, $this->app->make('fga'));
-        self::assertInstanceOf(MelangeChecker::class, $this->app->make(AccessFilter::class));
+        self::assertInstanceOf(Melange\Checker::class, $this->app->make(Fga\Checker::class));
+        self::assertInstanceOf(Melange\Checker::class, $this->app->make('fga'));
+        self::assertInstanceOf(Melange\Checker::class, $this->app->make(Fga\AccessFilter::class));
         self::assertInstanceOf(FgaManager::class, $this->app->make(FgaManager::class));
     }
 

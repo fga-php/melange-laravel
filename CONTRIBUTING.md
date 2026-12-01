@@ -8,11 +8,10 @@
 
 Both PHP versions are supported. Quality checks run on PHP 8.5.
 
-The package depends on `fga-php/fga` from Packagist and on the sibling
-`fga-php/melange` repository. Check out Melange next to this repository:
+The package dependencies (`fga-php/fga` and `fga-php/melange`) come from
+Packagist. Clone and install this repository:
 
 ```bash
-git clone https://github.com/fga-php/melange.git ../melange
 git clone https://github.com/fga-php/melange-laravel.git
 cd melange-laravel
 just install

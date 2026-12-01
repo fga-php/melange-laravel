@@ -6,11 +6,6 @@ on:
       - main
   pull_request:
   workflow_dispatch:
-    inputs:
-      melange_ref:
-        description: fga-php/melange branch, tag, or SHA
-        required: false
-        default: main
   schedule:
     - cron: "0 6 * * 1"
 
@@ -24,7 +19,6 @@ permissions:
 env:
   GITHUB_TOKEN: ${{ github.token }}
   COMPOSER_CACHE_DIR: ${{ github.workspace }}/melange-laravel/.composer-cache
-  MELANGE_REF: ${{ (github.event_name == 'schedule' && 'main') || inputs.melange_ref || vars.MELANGE_REF || 'main' }}
 
 jobs:
   quality:
@@ -40,13 +34,7 @@ jobs:
           - guard
           - rector
     steps:
-      - name: Checkout FGA Melange
-        uses: actions/checkout@v7
-        with:
-          repository: fga-php/melange
-          ref: ${{ env.MELANGE_REF }}
-          path: melange
-      - name: Checkout FGA Melange Laravel
+      - name: Checkout repository
         uses: actions/checkout@v7
         with:
           path: melange-laravel
@@ -82,19 +70,10 @@ jobs:
           - prefer-stable
           - prefer-lowest
     steps:
-      - name: Checkout FGA Melange
-        uses: actions/checkout@v7
-        with:
-          repository: fga-php/melange
-          ref: ${{ env.MELANGE_REF }}
-          path: melange
-      - name: Checkout FGA Melange Laravel
+      - name: Checkout repository
         uses: actions/checkout@v7
         with:
           path: melange-laravel
-      - name: Record sibling revisions
-        run: |
-          echo "melange revision $(git -C melange rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
       - uses: extractions/setup-just@v3
         with:
           just-version: 1.59.0
@@ -127,13 +106,7 @@ jobs:
     name: Composer validate
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout FGA Melange
-        uses: actions/checkout@v7
-        with:
-          repository: fga-php/melange
-          ref: ${{ env.MELANGE_REF }}
-          path: melange
-      - name: Checkout FGA Melange Laravel
+      - name: Checkout repository
         uses: actions/checkout@v7
         with:
           path: melange-laravel
@@ -152,13 +125,7 @@ jobs:
     name: Coverage (PHP 8.5)
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout FGA Melange
-        uses: actions/checkout@v7
-        with:
-          repository: fga-php/melange
-          ref: ${{ env.MELANGE_REF }}
-          path: melange
-      - name: Checkout FGA Melange Laravel
+      - name: Checkout repository
         uses: actions/checkout@v7
         with:
           path: melange-laravel

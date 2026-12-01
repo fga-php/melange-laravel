@@ -7,10 +7,6 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
-      fga_php_ref:
-        description: fga-php/fga branch, tag, or SHA
-        required: false
-        default: main
       melange_ref:
         description: fga-php/melange branch, tag, or SHA
         required: false
@@ -28,7 +24,6 @@ permissions:
 env:
   GITHUB_TOKEN: ${{ github.token }}
   COMPOSER_CACHE_DIR: ${{ github.workspace }}/melange-laravel/.composer-cache
-  FGA_PHP_REF: ${{ (github.event_name == 'schedule' && 'main') || inputs.fga_php_ref || vars.FGA_PHP_REF || 'main' }}
   MELANGE_REF: ${{ (github.event_name == 'schedule' && 'main') || inputs.melange_ref || vars.MELANGE_REF || 'main' }}
 
 jobs:
@@ -45,12 +40,6 @@ jobs:
           - guard
           - rector
     steps:
-      - name: Checkout FGA PHP
-        uses: actions/checkout@v7
-        with:
-          repository: fga-php/fga
-          ref: ${{ env.FGA_PHP_REF }}
-          path: fga
       - name: Checkout FGA Melange
         uses: actions/checkout@v7
         with:
@@ -93,12 +82,6 @@ jobs:
           - prefer-stable
           - prefer-lowest
     steps:
-      - name: Checkout FGA PHP
-        uses: actions/checkout@v7
-        with:
-          repository: fga-php/fga
-          ref: ${{ env.FGA_PHP_REF }}
-          path: fga
       - name: Checkout FGA Melange
         uses: actions/checkout@v7
         with:
@@ -111,7 +94,6 @@ jobs:
           path: melange-laravel
       - name: Record sibling revisions
         run: |
-          echo "fga-php revision $(git -C fga rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
           echo "melange revision $(git -C melange rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
       - uses: extractions/setup-just@v3
         with:
@@ -145,12 +127,6 @@ jobs:
     name: Composer validate
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout FGA PHP
-        uses: actions/checkout@v7
-        with:
-          repository: fga-php/fga
-          ref: ${{ env.FGA_PHP_REF }}
-          path: fga
       - name: Checkout FGA Melange
         uses: actions/checkout@v7
         with:
@@ -176,12 +152,6 @@ jobs:
     name: Coverage (PHP 8.5)
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout FGA PHP
-        uses: actions/checkout@v7
-        with:
-          repository: fga-php/fga
-          ref: ${{ env.FGA_PHP_REF }}
-          path: fga
       - name: Checkout FGA Melange
         uses: actions/checkout@v7
         with:

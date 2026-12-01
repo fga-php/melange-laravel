@@ -12,7 +12,7 @@
         "laravel"
     ],
     "require": {
-        "fga-php/fga": "^0.1",
+        "fga-php/fga": "^0.1.1",
         "fga-php/melange": "^0.1",
         "illuminate/cache": "^12.0 || ^13.0",
         "illuminate/config": "^12.0 || ^13.0",
@@ -32,16 +32,6 @@
         "rector/rector": "2.9.2"
     },
     "repositories": [
-        {
-            "type": "path",
-            "url": "../fga",
-            "options": {
-                "symlink": true,
-                "versions": {
-                    "fga-php/fga": "0.1.0"
-                }
-            }
-        },
         {
             "type": "path",
             "url": "../melange",

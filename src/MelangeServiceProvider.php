@@ -12,6 +12,7 @@ use Illuminate\Database\DatabaseManager;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Melange;
+use Override;
 
 use function app;
 use function array_replace;
@@ -26,6 +27,7 @@ use function is_string;
  */
 final class MelangeServiceProvider extends ServiceProvider
 {
+    #[Override]
     public function register(): void
     {
         $this->mergeConfigFrom(__DIR__ . '/../config/fga.php', 'fga');

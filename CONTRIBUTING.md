@@ -43,6 +43,8 @@ just docker test-all
 - Keep application-facing behavior typed and covered by Testbench tests.
 - Static support helpers are plain functions in `src/functions.php`; value
   objects and services stay in classes.
+- Prefer PHP 8.4/8.5 idioms: `new Foo()->bar()`, `#[\Override]`,
+  `#[\NoDiscard]` on important results, and native `array_*` helpers.
 - Use `Process::fake()` for command tests; never call the real CLI.
 - Do not commit `composer.lock`, `vendor/`, `var/`, or `.composer-cache/`.
 

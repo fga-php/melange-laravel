@@ -7,6 +7,8 @@ All notable changes to this project will be documented in this file.
 ### Changed
 
 - Relicensed the package under the MIT License.
+- Adopted PHP 8.5 idioms: `#[\Override]`, `#[\NoDiscard]` on check results,
+  and `new` without the wrapping parentheses.
 - Resolve `fga-php/fga` `^0.1.1` and `fga-php/melange` from Packagist.
 - Renamed the namespace from `Fga\Melange\Laravel` to `Melange\Laravel`.
 - Kept Laravel's conventional layout (`Facades`, `Concerns`, `Policies`,

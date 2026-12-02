@@ -11,6 +11,7 @@ use Illuminate\Contracts\Container\Container;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
+use NoDiscard;
 
 use function call_user_func;
 use function class_basename;
@@ -35,6 +36,7 @@ final readonly class FgaManager
     /**
      * @param list<Fga\ContextualTuple> $contextualTuples
      */
+    #[NoDiscard]
     public function check(
         Authenticatable|Model|Fga\ObjectRef|string $subject,
         string $relation,
@@ -53,6 +55,7 @@ final readonly class FgaManager
      * @param list<Fga\ContextualTuple> $contextualTuples
      * @return array<int, bool>
      */
+    #[NoDiscard]
     public function checkBulk(array $requests, array $contextualTuples = []): array
     {
         return $this->checker()->checkBulk($requests, $contextualTuples);

@@ -41,8 +41,20 @@ just docker test-all
 - Every PHP file starts with `declare(strict_types=1);`.
 - Follow the Mago PER-CS formatter; run `just fmt`.
 - Keep application-facing behavior typed and covered by Testbench tests.
-- Static support helpers are plain functions in `src/functions.php`; value
-  objects and services stay in classes.
+- Keep Laravel's conventional folders (`Commands`, `Concerns`, `Exceptions`,
+  `Facades`, `Policies`). Put free functions in feature modules under
+  `Generation`, `Migration`, and `Presentation`.
+- Load module functions through `src/bootstrap.php`.
+- Use functions for stateless constructors, parsers, and transformers. Keep
+  methods for stateful services and interface contracts.
+- Public module functions use `snake_case`; classes use `PascalCase`; methods
+  use `camelCase`.
+- Omit the module name from function names when the namespace already provides
+  it. Keep type qualifiers when several types share a module.
+- Annotate public API with `@api` and implementation details with `@internal`.
+- Use `namespace\func()` for same-module calls and namespace imports such as
+  `Generation\relations()` for sibling modules.
+- Tests mirror the module layout under `tests/Unit`.
 - Prefer PHP 8.4/8.5 idioms: `new Foo()->bar()`, `#[\Override]`,
   `#[\NoDiscard]` on important results, and native `array_*` helpers.
 - Use `Process::fake()` for command tests; never call the real CLI.

@@ -58,10 +58,10 @@ Fga::check($user, 'can_read', 'document:123');
 Fga::check('user:alice', 'can_read', $document);
 ```
 
-Models, `ObjectRef` instances, and `"type:id"` strings are accepted on both
-sides of the check. A denied permission returns `false`; errors such as a
-missing view or an unexposed relation throw typed exceptions from
-`Fga\FgaException`.
+Models, `Fga\ObjectRef\ObjectRef` instances, and `"type:id"` strings are
+accepted on both sides of the check. A denied permission returns `false`;
+errors such as a missing view or an unexposed relation throw typed exceptions
+from `Fga\Exception\FgaException`.
 
 ### Model identity
 
@@ -135,20 +135,24 @@ function names and use the faster inlined form when available.
 ### Bulk checks
 
 ```php
-use Fga\CheckRequest;
+use Fga\Check;
+use Melange\Laravel\Facades\Fga;
 
 $results = Fga::checkBulk([
-    new CheckRequest($user->fgaObject(), 'can_read', $document->fgaObject()),
-    new CheckRequest($user->fgaObject(), 'can_write', $document->fgaObject()),
+    Check\request($user->fgaObject(), 'can_read', $document->fgaObject()),
+    Check\request($user->fgaObject(), 'can_write', $document->fgaObject()),
 ]);
 ```
 
 ### Explain and list
 
 ```php
+use Fga\Page;
+use Melange\Laravel\Facades\Fga;
+
 $trace = Fga::explain($user, 'can_read', $document);
 $tree = Fga::expand($document, 'viewer');
-$page = Fga::listObjects($user, 'can_read', 'document', new Page(50));
+$page = Fga::listObjects($user, 'can_read', 'document', Page\of(50));
 ```
 
 ## Commands

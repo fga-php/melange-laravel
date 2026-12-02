@@ -4,17 +4,55 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-02
+
 ### Changed
 
-- Relicensed the package under the MIT License.
-- Adopted PHP 8.5 idioms: `#[\Override]`, `#[\NoDiscard]` on check results,
-  and `new` without the wrapping parentheses.
-- Resolve `fga-php/fga` `^0.1.1` and `fga-php/melange` from Packagist.
-- Renamed the namespace from `Fga\Melange\Laravel` to `Melange\Laravel`.
-- Kept Laravel's conventional layout (`Facades`, `Concerns`, `Policies`,
-  `Exceptions`, `Commands`) while replacing the static support helpers with
-  Composer-loaded functions in `src/functions.php`.
-- Adopted PSL Json and Type for the CLI reports.
+- Consume `fga-php/fga` `^0.2.0` and `fga-php/melange` `^0.2.0`.
+- Keep Laravel's conventional layout (`Commands`, `Concerns`, `Exceptions`,
+  `Facades`, `Policies`) and split free functions into feature modules:
+  - `Melange\Laravel\Generation` for relation reports and generated files.
+  - `Melange\Laravel\Migration` for Laravel migration rendering and writing.
+  - `Melange\Laravel\Presentation` for explain-trace text and JSON output.
+- Move `RelationReport` to `Melange\Laravel\Generation` and replace its static
+  constructor with `from_report()`.
+- Add `src/bootstrap.php` and Composer `files` autoloading for module functions.
+
+### Breaking
+
+The public API is a clean break. There are no aliases or method shims.
+
+| Before | After |
+|---|---|
+| `Melange\Laravel\Support\RelationReport` | `Melange\Laravel\Generation\RelationReport` |
+| `RelationReport::fromReport()` | `Melange\Laravel\Generation\from_report()` |
+| `Melange\Laravel\generate_relations()` | `Melange\Laravel\Generation\relations()` |
+| `Melange\Laravel\relation_class_file()` | `Melange\Laravel\Generation\class_file()` |
+| `Melange\Laravel\relation_config_file()` | `Melange\Laravel\Generation\config_file()` |
+| `Melange\Laravel\relation_export()` | `Melange\Laravel\Generation\export()` |
+| `Melange\Laravel\relation_indent()` | `Melange\Laravel\Generation\indent()` |
+| `Melange\Laravel\render_migration()` | `Melange\Laravel\Migration\render()` |
+| `Melange\Laravel\write_migration()` | `Melange\Laravel\Migration\write()` |
+| `Melange\Laravel\migration_marker()` | `Melange\Laravel\Migration\marker()` |
+| `Melange\Laravel\render_trace()` | `Melange\Laravel\Presentation\render()` |
+| `Melange\Laravel\trace_json()` | `Melange\Laravel\Presentation\json()` |
+| `Melange\Laravel\trace_node()` | `Melange\Laravel\Presentation\node()` |
+| `Fga\ObjectRef` | `Fga\ObjectRef\ObjectRef` |
+| `Fga\ObjectRef::of()` | `Fga\ObjectRef\of()` |
+| `Fga\ObjectRef::parse()` | `Fga\ObjectRef\parse()` |
+| `Fga\CheckRequest` | `Fga\Check\CheckRequest` |
+| `new CheckRequest(...)` | `Fga\Check\request(...)` |
+| `Fga\ContextualTuple` | `Fga\Check\ContextualTuple` |
+| `new ContextualTuple(...)` | `Fga\Check\contextual_tuple(...)` |
+| `Fga\AccessSet` | `Fga\Access\AccessSet` |
+| `Fga\ListResult` | `Fga\ListResult\ListResult` |
+| `Fga\Trace` | `Fga\Trace\Trace` |
+| `Fga\TraceNode` | `Fga\Trace\TraceNode` |
+| `Fga\UsersetTree` | `Fga\UsersetTree\UsersetTree` |
+| `Fga\Page` | `Fga\Page\Page` |
+| `Fga\Page::of()` | `Fga\Page\of()` |
+| `Fga\FakeChecker` | `Fga\Testing\FakeChecker` |
+| `Fga\FgaException` | `Fga\Exception\FgaException` |
 
 ## [0.1.0] - 2026-11-30
 

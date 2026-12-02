@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Melange\Laravel\Tests\Feature;
 
-use Fga\AccessSet;
+use Fga\Access\AccessSet;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 use Melange\Laravel\Facades\Fga;

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Melange\Laravel\Exceptions;
 
-use Fga\FgaException;
+use Fga\Exception\FgaException;
 use RuntimeException;
 
 /**

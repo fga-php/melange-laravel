@@ -5,16 +5,16 @@ declare(strict_types=1);
 namespace Melange\Laravel\Tests\Feature\Commands;
 
 use Fga\ObjectRef;
-use Fga\Trace;
-use Fga\TraceNode;
+use Fga\Trace\Trace;
+use Fga\Trace\TraceNode;
 use Melange\Laravel\Facades\Fga;
 
 final class ExplainCommandTest extends CommandTestCase
 {
     public function testItRendersATrace(): void
     {
-        $alice = ObjectRef::of('user', 'alice');
-        $document = ObjectRef::of('document', 'doc-1');
+        $alice = ObjectRef\of('user', 'alice');
+        $document = ObjectRef\of('document', 'doc-1');
 
         Fga::fake()->willExplain(
             $alice,
@@ -43,8 +43,8 @@ final class ExplainCommandTest extends CommandTestCase
 
     public function testItPrintsJson(): void
     {
-        $alice = ObjectRef::of('user', 'alice');
-        $document = ObjectRef::of('document', 'doc-1');
+        $alice = ObjectRef\of('user', 'alice');
+        $document = ObjectRef\of('document', 'doc-1');
 
         Fga::fake()->willExplain(
             $alice,

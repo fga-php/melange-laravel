@@ -27,8 +27,8 @@ final class FakeTest extends TestCase
 
     public function testItAcceptsObjectReferences(): void
     {
-        $alice = ObjectRef::of('user', 'alice');
-        $document = ObjectRef::of('document', 'doc-1');
+        $alice = ObjectRef\of('user', 'alice');
+        $document = ObjectRef\of('document', 'doc-1');
 
         Fga::fake()->allow($alice, 'can_read', $document);
 

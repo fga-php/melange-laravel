@@ -51,7 +51,7 @@ on = "Melange\\Laravel\\Exceptions\\**"
 not-on = "Melange\\Laravel\\Exceptions\\LaravelException"
 target = "class"
 must-be-final = true
-must-implement = "Fga\\FgaException"
+must-implement = "Fga\\Exception\\FgaException"
 reason = "Laravel exceptions are final and implement the FGA marker interface."
 
 [[guard.structural.rules]]
@@ -94,10 +94,10 @@ must-be-abstract = true
 reason = "The FGA policy base is abstract."
 
 [[guard.structural.rules]]
-on = "Melange\\Laravel\\Support\\**"
+on = "Melange\\Laravel\\Generation\\**"
 target = "class"
 must-be-final = true
-reason = "Support value objects are final."
+reason = "Generation value objects are final."
 
 [[guard.structural.rules]]
 on = "Melange\\Laravel\\MelangeServiceProvider"

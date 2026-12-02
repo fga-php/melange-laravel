@@ -11,7 +11,7 @@ final class ListCommandsTest extends CommandTestCase
 {
     public function testItListsObjects(): void
     {
-        $alice = ObjectRef::of('user', 'alice');
+        $alice = ObjectRef\of('user', 'alice');
 
         Fga::fake()->willReturnObjects($alice, 'can_read', 'document', ['doc-1', 'doc-2'], 'doc-2');
 
@@ -29,7 +29,7 @@ final class ListCommandsTest extends CommandTestCase
 
     public function testItListsSubjects(): void
     {
-        $document = ObjectRef::of('document', 'doc-1');
+        $document = ObjectRef\of('document', 'doc-1');
 
         Fga::fake()->willReturnSubjects($document, 'can_read', 'user', ['alice', 'bob']);
 

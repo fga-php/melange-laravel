@@ -7,8 +7,8 @@ namespace Melange\Laravel\Commands;
 use Fga\ObjectRef;
 use Illuminate\Console\Command;
 use InvalidArgumentException;
-use Melange\Laravel;
 use Melange\Laravel\Facades\Fga;
+use Melange\Laravel\Presentation;
 use Override;
 
 use function is_numeric;
@@ -40,8 +40,8 @@ final class ExplainCommand extends Command
         }
 
         try {
-            $subject = ObjectRef::parse($subjectArgument);
-            $object = ObjectRef::parse($objectArgument);
+            $subject = ObjectRef\parse($subjectArgument);
+            $object = ObjectRef\parse($objectArgument);
         } catch (InvalidArgumentException $exception) {
             $this->components->error($exception->getMessage());
 
@@ -56,7 +56,7 @@ final class ExplainCommand extends Command
         $maxNodes = $this->option('max-nodes');
         $trace = Fga::explain($subject, $relation, $object, is_numeric($maxNodes) ? (int) $maxNodes : null);
 
-        $this->line($this->option('json') ? Laravel\trace_json($trace) : Laravel\render_trace($trace));
+        $this->line($this->option('json') ? Presentation\json($trace) : Presentation\render($trace));
 
         return self::SUCCESS;
     }

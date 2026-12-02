@@ -11,8 +11,8 @@ final class CheckCommandTest extends CommandTestCase
 {
     public function testItReportsAnAllowedPermission(): void
     {
-        $alice = ObjectRef::of('user', 'alice');
-        $document = ObjectRef::of('document', 'doc-1');
+        $alice = ObjectRef\of('user', 'alice');
+        $document = ObjectRef\of('document', 'doc-1');
 
         Fga::fake()->allow($alice, 'can_read', $document);
 

@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace Melange\Laravel\Facades;
 
-use Fga\AccessSet;
+use Fga\Access\AccessSet;
+use Fga\Check\CheckRequest;
+use Fga\Check\ContextualTuple;
 use Fga\Checker;
-use Fga\CheckRequest;
-use Fga\ContextualTuple;
-use Fga\FakeChecker;
-use Fga\ListResult;
-use Fga\ObjectRef;
-use Fga\Page;
-use Fga\Trace;
-use Fga\UsersetTree;
+use Fga\ListResult\ListResult;
+use Fga\ObjectRef\ObjectRef;
+use Fga\Page\Page;
+use Fga\Testing\FakeChecker;
+use Fga\Trace\Trace;
+use Fga\UsersetTree\UsersetTree;
 use Illuminate\Support\Facades\Facade;
 use Melange\Laravel\FgaManager;
 use Override;

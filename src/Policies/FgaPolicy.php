@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Melange\Laravel\Policies;
 
-use Fga;
+use Fga\ObjectRef\ObjectRef;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
 use Melange\Laravel\FgaManager;
@@ -23,7 +23,7 @@ use function app;
  */
 abstract class FgaPolicy
 {
-    protected function allows(Authenticatable $user, string $relation, Model|Fga\ObjectRef $object): bool
+    protected function allows(Authenticatable $user, string $relation, Model|ObjectRef $object): bool
     {
         return app(FgaManager::class)->check($user, $relation, $object);
     }

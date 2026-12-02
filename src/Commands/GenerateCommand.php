@@ -6,8 +6,8 @@ namespace Melange\Laravel\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
-use Melange\Laravel;
 use Melange\Laravel\Commands\Concerns\InteractsWithMelange;
+use Melange\Laravel\Generation;
 use Override;
 use Psl\Json;
 use Psl\Type;
@@ -55,7 +55,7 @@ final class GenerateCommand extends Command
         $namespace = config('fga.generate.namespace');
         $namespace = is_string($namespace) ? rtrim($namespace, '\\') : 'App\\FGA\\Generated';
 
-        $generated = Laravel\generate_relations($report, $namespace);
+        $generated = Generation\relations($report, $namespace);
 
         $directory = config('fga.generate.path');
         $directory = is_string($directory) ? $directory : base_path('app/FGA/Generated');

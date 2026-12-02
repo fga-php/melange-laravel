@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Melange\Laravel;
 
-use Fga;
+use Fga\AccessFilter;
+use Fga\Checker;
+use Fga\Exception\UnsupportedOperation;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Contracts\Config\Repository;
 use Illuminate\Contracts\Foundation\Application;
@@ -37,14 +39,14 @@ final class MelangeServiceProvider extends ServiceProvider
             $this->mergeConfigFrom($generated, 'fga.generated');
         }
 
-        $this->app->singleton(Fga\Checker::class, $this->makeChecker(...));
-        $this->app->alias(Fga\Checker::class, 'fga');
+        $this->app->singleton(Checker::class, $this->makeChecker(...));
+        $this->app->alias(Checker::class, 'fga');
 
-        $this->app->bind(Fga\AccessFilter::class, static function (Application $app): Fga\AccessFilter {
-            $checker = $app->make(Fga\Checker::class);
+        $this->app->bind(AccessFilter::class, static function (Application $app): AccessFilter {
+            $checker = $app->make(Checker::class);
 
-            if (!$checker instanceof Fga\AccessFilter) {
-                throw Fga\UnsupportedOperation::create('AccessFilter', $checker::class . ' does not implement it.');
+            if (!$checker instanceof AccessFilter) {
+                throw UnsupportedOperation::create('AccessFilter', $checker::class . ' does not implement it.');
             }
 
             return $checker;
@@ -80,7 +82,7 @@ final class MelangeServiceProvider extends ServiceProvider
         }
     }
 
-    private function makeChecker(Application $app): Fga\Checker
+    private function makeChecker(Application $app): Checker
     {
         $config = $app->make(Repository::class);
         $driver = $config->get('fga.driver', 'melange');
@@ -104,10 +106,10 @@ final class MelangeServiceProvider extends ServiceProvider
         /** @var array<string, string> $accessible */
         $accessible = array_replace(is_array($functions) ? $functions : [], is_array($generated) ? $generated : []);
 
-        return new Melange\Checker(
-            $connection->getPdo(),
-            new Melange\Config(is_string($schema) ? $schema : '', $accessible),
-        );
+        return new Melange\Checker($connection->getPdo(), Melange\Config\of(
+            is_string($schema) ? $schema : '',
+            $accessible,
+        ));
     }
 
     private function registerGates(): void

@@ -34,8 +34,8 @@ final class CheckCommand extends Command
         }
 
         try {
-            $subject = ObjectRef::parse($subjectArgument);
-            $object = ObjectRef::parse($objectArgument);
+            $subject = ObjectRef\parse($subjectArgument);
+            $object = ObjectRef\parse($objectArgument);
         } catch (InvalidArgumentException $exception) {
             $this->components->error($exception->getMessage());
 

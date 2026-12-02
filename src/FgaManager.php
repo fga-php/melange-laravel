@@ -5,6 +5,18 @@ declare(strict_types=1);
 namespace Melange\Laravel;
 
 use Fga;
+use Fga\Access\AccessSet;
+use Fga\AccessFilter;
+use Fga\Check\CheckRequest;
+use Fga\Check\ContextualTuple;
+use Fga\Checker;
+use Fga\Exception\UnsupportedOperation;
+use Fga\ListResult\ListResult;
+use Fga\ObjectRef\ObjectRef;
+use Fga\Page\Page;
+use Fga\Testing\FakeChecker;
+use Fga\Trace\Trace;
+use Fga\UsersetTree\UsersetTree;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Contracts\Config\Repository;
 use Illuminate\Contracts\Container\Container;
@@ -27,18 +39,18 @@ final readonly class FgaManager
         private Container $container,
     ) {}
 
-    public function checker(): Fga\Checker
+    public function checker(): Checker
     {
-        /** @var Fga\Checker $checker */
-        return $this->container->make(Fga\Checker::class);
+        /** @var Checker $checker */
+        return $this->container->make(Checker::class);
     }
 
     /**
-     * @param list<Fga\ContextualTuple> $contextualTuples
+     * @param list<ContextualTuple> $contextualTuples
      */
     #[NoDiscard]
     public function check(
-        Authenticatable|Model|Fga\ObjectRef|string $subject,
+        Authenticatable|Model|ObjectRef|string $subject,
         string $relation,
         mixed $object,
         array $contextualTuples = [],
@@ -51,8 +63,8 @@ final readonly class FgaManager
     }
 
     /**
-     * @param list<Fga\CheckRequest> $requests
-     * @param list<Fga\ContextualTuple> $contextualTuples
+     * @param list<CheckRequest> $requests
+     * @param list<ContextualTuple> $contextualTuples
      * @return array<int, bool>
      */
     #[NoDiscard]
@@ -62,15 +74,15 @@ final readonly class FgaManager
     }
 
     /**
-     * @param list<Fga\ContextualTuple> $contextualTuples
+     * @param list<ContextualTuple> $contextualTuples
      */
     public function listObjects(
-        Authenticatable|Model|Fga\ObjectRef|string $subject,
+        Authenticatable|Model|ObjectRef|string $subject,
         string $relation,
         string $objectType,
-        ?Fga\Page $page = null,
+        ?Page $page = null,
         array $contextualTuples = [],
-    ): Fga\ListResult {
+    ): ListResult {
         return $this->checker()->listObjects(
             $this->subject($subject),
             $relation,
@@ -81,15 +93,15 @@ final readonly class FgaManager
     }
 
     /**
-     * @param list<Fga\ContextualTuple> $contextualTuples
+     * @param list<ContextualTuple> $contextualTuples
      */
     public function listSubjects(
         mixed $object,
         string $relation,
         string $subjectType,
-        ?Fga\Page $page = null,
+        ?Page $page = null,
         array $contextualTuples = [],
-    ): Fga\ListResult {
+    ): ListResult {
         return $this->checker()->listSubjects(
             $this->object($object),
             $relation,
@@ -100,11 +112,11 @@ final readonly class FgaManager
     }
 
     public function explain(
-        Authenticatable|Model|Fga\ObjectRef|string $subject,
+        Authenticatable|Model|ObjectRef|string $subject,
         string $relation,
         mixed $object,
         ?int $maxNodes = null,
-    ): Fga\Trace {
+    ): Trace {
         return $this->checker()->explain($this->subject($subject), $relation, $this->object($object), $maxNodes);
     }
 
@@ -113,35 +125,32 @@ final readonly class FgaManager
         string $relation,
         ?string $subjectType = null,
         ?int $maxLeaf = null,
-    ): Fga\UsersetTree {
+    ): UsersetTree {
         return $this->checker()->expand($this->object($object), $relation, $subjectType, $maxLeaf);
     }
 
     public function accessSet(
-        Authenticatable|Model|Fga\ObjectRef|string $subject,
+        Authenticatable|Model|ObjectRef|string $subject,
         string $relation,
         string $objectType,
-    ): Fga\AccessSet {
+    ): AccessSet {
         $checker = $this->checker();
 
-        if (!$checker instanceof Fga\AccessFilter) {
-            throw Fga\UnsupportedOperation::create(
-                'accessSet',
-                $checker::class . ' does not implement Fga\AccessFilter.',
-            );
+        if (!$checker instanceof AccessFilter) {
+            throw UnsupportedOperation::create('accessSet', $checker::class . ' does not implement Fga\\AccessFilter.');
         }
 
         return $checker->accessSet($this->subject($subject), $relation, $objectType);
     }
 
-    public function object(mixed $object): Fga\ObjectRef
+    public function object(mixed $object): ObjectRef
     {
-        if ($object instanceof Fga\ObjectRef) {
+        if ($object instanceof ObjectRef) {
             return $object;
         }
 
         if (is_string($object)) {
-            return Fga\ObjectRef::parse($object);
+            return Fga\ObjectRef\parse($object);
         }
 
         if ($object instanceof Model) {
@@ -150,22 +159,22 @@ final readonly class FgaManager
             if (is_callable($resolver)) {
                 $resolved = call_user_func($resolver);
 
-                if ($resolved instanceof Fga\ObjectRef) {
+                if ($resolved instanceof ObjectRef) {
                     return $resolved;
                 }
             }
 
-            return Fga\ObjectRef::of(Str::snake(class_basename($object)), (string) $object->getKey());
+            return Fga\ObjectRef\of(Str::snake(class_basename($object)), (string) $object->getKey());
         }
 
         throw new InvalidArgumentException(
-            'An FGA object must be an Fga\ObjectRef, an Eloquent model, or a "type:id" string.',
+            'An FGA object must be an Fga\\ObjectRef\\ObjectRef, an Eloquent model, or a "type:id" string.',
         );
     }
 
-    public function subject(Authenticatable|Model|Fga\ObjectRef|string $subject): Fga\ObjectRef
+    public function subject(Authenticatable|Model|ObjectRef|string $subject): ObjectRef
     {
-        if ($subject instanceof Fga\ObjectRef) {
+        if ($subject instanceof ObjectRef) {
             return $subject;
         }
 
@@ -174,19 +183,19 @@ final readonly class FgaManager
         }
 
         if (is_string($subject)) {
-            return Fga\ObjectRef::parse($subject);
+            return Fga\ObjectRef\parse($subject);
         }
 
         $configuration = $this->container->make(Repository::class);
         $type = $configuration->get('fga.subject_type', 'user');
 
-        return Fga\ObjectRef::of(is_string($type) ? $type : 'user', (string) $subject->getAuthIdentifier());
+        return Fga\ObjectRef\of(is_string($type) ? $type : 'user', (string) $subject->getAuthIdentifier());
     }
 
-    public function fake(?Fga\FakeChecker $fake = null): Fga\FakeChecker
+    public function fake(?FakeChecker $fake = null): FakeChecker
     {
-        $fake ??= new Fga\FakeChecker();
-        $this->container->instance(Fga\Checker::class, $fake);
+        $fake ??= new FakeChecker();
+        $this->container->instance(Checker::class, $fake);
 
         return $fake;
     }

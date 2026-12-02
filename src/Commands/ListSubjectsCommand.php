@@ -39,7 +39,7 @@ final class ListSubjectsCommand extends Command
         }
 
         try {
-            $object = ObjectRef::parse($objectArgument);
+            $object = ObjectRef\parse($objectArgument);
         } catch (InvalidArgumentException $exception) {
             $this->components->error($exception->getMessage());
 
@@ -60,7 +60,7 @@ final class ListSubjectsCommand extends Command
             $object,
             $relation,
             $subjectType,
-            Page::of(is_numeric($limit) ? (int) $limit : null, is_string($after) && $after !== '' ? $after : null),
+            Page\of(is_numeric($limit) ? (int) $limit : null, is_string($after) && $after !== '' ? $after : null),
         );
 
         foreach ($result->ids as $id) {

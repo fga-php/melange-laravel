@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Melange\Laravel\Tests\Unit;
+namespace Melange\Laravel\Tests\Unit\Generation;
 
-use Melange\Laravel\Support\RelationReport;
+use Melange;
 use PHPUnit\Framework\TestCase;
 use Psl\Type\Exception\AssertException;
 
@@ -12,7 +12,7 @@ final class RelationReportTest extends TestCase
 {
     public function testItNormalizesRelationsAndAccessibleFunctions(): void
     {
-        $report = RelationReport::fromReport([
+        $report = Melange\Laravel\Generation\from_report([
             'relations' => [
                 [
                     'type' => 'document',
@@ -57,7 +57,7 @@ final class RelationReportTest extends TestCase
 
     public function testItHandlesAnEmptyReport(): void
     {
-        $report = RelationReport::fromReport([]);
+        $report = Melange\Laravel\Generation\from_report([]);
 
         self::assertSame([], $report->constants);
         self::assertSame([], $report->accessible);
@@ -68,6 +68,6 @@ final class RelationReportTest extends TestCase
     {
         $this->expectException(AssertException::class);
 
-        RelationReport::fromReport(['relations' => 'not-a-list']);
+        Melange\Laravel\Generation\from_report(['relations' => 'not-a-list']);
     }
 }

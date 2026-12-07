@@ -22,7 +22,7 @@ final class MigrationCommand extends Command
     use InteractsWithMelange;
 
     #[Override]
-    protected $signature = 'fga:migration
+    protected $signature = 'melange:migration
         {--name=melange : Migration name suffix}
         {--git-ref= : Compare against this git ref}';
 
@@ -33,7 +33,7 @@ final class MigrationCommand extends Command
     {
         $common = ['generate', 'migration', '--format', 'single', '--schema', $this->melangeSchema()];
 
-        $databaseSchema = config('fga.database_schema');
+        $databaseSchema = config('fga.drivers.melange.database_schema');
         if (is_string($databaseSchema) && $databaseSchema !== '') {
             $common[] = '--db-schema';
             $common[] = $databaseSchema;

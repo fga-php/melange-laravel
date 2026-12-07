@@ -34,7 +34,7 @@ final class MigrationCommandTest extends CommandTestCase
             return Process::result(exitCode: 1, errorOutput: 'unexpected command');
         });
 
-        $this->artisan('fga:migration')->assertSuccessful();
+        $this->artisan('melange:migration')->assertSuccessful();
 
         $files = glob($this->basePath . '/database/migrations/*_melange_*.php');
         self::assertIsArray($files);
@@ -54,7 +54,7 @@ final class MigrationCommandTest extends CommandTestCase
             '*--down*' => Process::result(output: ''),
         ]);
 
-        $this->artisan('fga:migration')->assertSuccessful();
+        $this->artisan('melange:migration')->assertSuccessful();
 
         $files = glob($this->basePath . '/database/migrations/*_melange_*.php');
         self::assertIsArray($files);
@@ -67,7 +67,7 @@ final class MigrationCommandTest extends CommandTestCase
             '*--up*' => Process::result(errorOutput: 'cannot compile', exitCode: 1),
         ]);
 
-        $this->artisan('fga:migration')->expectsOutputToContain('cannot compile')->assertFailed();
+        $this->artisan('melange:migration')->expectsOutputToContain('cannot compile')->assertFailed();
     }
 
     public function testItPassesTheGitRef(): void
@@ -77,7 +77,7 @@ final class MigrationCommandTest extends CommandTestCase
             '*--down*' => Process::result(output: 'SELECT 1;'),
         ]);
 
-        $this->artisan('fga:migration', ['--git-ref' => 'main'])->assertSuccessful();
+        $this->artisan('melange:migration', ['--git-ref' => 'main'])->assertSuccessful();
 
         Process::assertRan(static function (PendingProcess $process): bool {
             $command = is_array($process->command) ? implode(' ', $process->command) : $process->command;

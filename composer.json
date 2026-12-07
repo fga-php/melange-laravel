@@ -1,6 +1,6 @@
 {
     "name": "fga-php/melange-laravel",
-    "description": "Laravel integration for the FGA Melange PostgreSQL authorization engine.",
+    "description": "Melange driver and Artisan workflow for the FGA Laravel integration.",
     "type": "library",
     "license": "MIT",
     "keywords": [
@@ -13,8 +13,8 @@
     ],
     "require": {
         "fga-php/fga": "^0.2.0",
+        "fga-php/laravel": "^0.1.0",
         "fga-php/melange": "^0.2.0",
-        "illuminate/cache": "^12.0 || ^13.0",
         "illuminate/config": "^12.0 || ^13.0",
         "illuminate/console": "^12.0 || ^13.0",
         "illuminate/contracts": "^12.0 || ^13.0",
@@ -71,7 +71,7 @@
             ]
         },
         "branch-alias": {
-            "dev-main": "0.2.x-dev"
+            "dev-main": "0.3.x-dev"
         }
     },
     "config": {

@@ -44,21 +44,21 @@ trait InteractsWithMelange
 
     protected function melangeBinary(): string
     {
-        $binary = config('fga.melange.binary');
+        $binary = config('fga.drivers.melange.cli.binary');
 
         return is_string($binary) && $binary !== '' ? $binary : 'melange';
     }
 
     protected function melangeSchema(): string
     {
-        $schema = config('fga.melange.schema');
+        $schema = config('fga.drivers.melange.cli.schema');
 
         return is_string($schema) ? $schema : base_path('melange/schema.fga');
     }
 
     protected function melangeConfig(): ?string
     {
-        $config = config('fga.melange.config');
+        $config = config('fga.drivers.melange.cli.config');
 
         return is_string($config) && is_file($config) ? $config : null;
     }

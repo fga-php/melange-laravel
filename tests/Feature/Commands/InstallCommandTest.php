@@ -12,7 +12,7 @@ final class InstallCommandTest extends CommandTestCase
 {
     public function testItInstallsTheConfigurationSchemaAndMigration(): void
     {
-        $this->artisan('fga:install')->assertSuccessful();
+        $this->artisan('melange:install')->assertSuccessful();
 
         self::assertFileExists($this->basePath . '/config/fga.php');
         self::assertFileExists($this->basePath . '/melange/schema.fga');
@@ -25,24 +25,24 @@ final class InstallCommandTest extends CommandTestCase
 
     public function testItKeepsExistingFilesWithoutForce(): void
     {
-        $this->artisan('fga:install')->assertSuccessful();
+        $this->artisan('melange:install')->assertSuccessful();
 
         $schema = $this->basePath . '/melange/schema.fga';
         File::put($schema, 'custom schema');
 
-        $this->artisan('fga:install')->assertSuccessful();
+        $this->artisan('melange:install')->assertSuccessful();
 
         self::assertSame('custom schema', File::get($schema));
     }
 
     public function testItOverwritesExistingFilesWithForce(): void
     {
-        $this->artisan('fga:install')->assertSuccessful();
+        $this->artisan('melange:install')->assertSuccessful();
 
         $schema = $this->basePath . '/melange/schema.fga';
         File::put($schema, 'custom schema');
 
-        $this->artisan('fga:install', ['--force' => true])->assertSuccessful();
+        $this->artisan('melange:install', ['--force' => true])->assertSuccessful();
 
         self::assertStringContainsString('model', File::get($schema));
     }

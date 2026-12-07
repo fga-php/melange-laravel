@@ -21,7 +21,7 @@ final class ValidateCommand extends Command
     use InteractsWithMelange;
 
     #[Override]
-    protected $signature = 'fga:validate';
+    protected $signature = 'melange:validate';
 
     #[Override]
     protected $description = 'Validate the Melange OpenFGA schema';

@@ -15,9 +15,9 @@ final class GenerateCommandTest extends CommandTestCase
     public function testItGeneratesRelationConstantsAndAccessibleFunctions(): void
     {
         config([
-            'fga.generate.path' => $this->basePath . '/app/FGA/Generated',
-            'fga.generate.config_path' => $this->basePath . '/config/fga-generated.php',
-            'fga.generate.namespace' => 'App\\FGA\\Generated',
+            'fga.drivers.melange.generate.path' => $this->basePath . '/app/FGA/Generated',
+            'fga.drivers.melange.generate.config_path' => $this->basePath . '/config/fga-generated.php',
+            'fga.drivers.melange.generate.namespace' => 'App\\FGA\\Generated',
         ]);
 
         Process::fake([
@@ -42,7 +42,7 @@ final class GenerateCommandTest extends CommandTestCase
             ])),
         ]);
 
-        $this->artisan('fga:generate')->assertSuccessful();
+        $this->artisan('melange:generate')->assertSuccessful();
 
         $class = File::get($this->basePath . '/app/FGA/Generated/Relations.php');
         self::assertStringContainsString("public const string DocumentCanRead = 'can_read';", $class);
@@ -60,15 +60,15 @@ final class GenerateCommandTest extends CommandTestCase
     public function testItGeneratesWhenThereAreNoRelations(): void
     {
         config([
-            'fga.generate.path' => $this->basePath . '/app/FGA/Generated',
-            'fga.generate.config_path' => $this->basePath . '/config/fga-generated.php',
+            'fga.drivers.melange.generate.path' => $this->basePath . '/app/FGA/Generated',
+            'fga.drivers.melange.generate.config_path' => $this->basePath . '/config/fga-generated.php',
         ]);
 
         Process::fake([
             '*functions*' => Process::result(output: json_encode(['relations' => []])),
         ]);
 
-        $this->artisan('fga:generate')->assertSuccessful();
+        $this->artisan('melange:generate')->assertSuccessful();
 
         $class = File::get($this->basePath . '/app/FGA/Generated/Relations.php');
         self::assertStringContainsString('ACCESSIBLE_FUNCTIONS', $class);
@@ -80,7 +80,7 @@ final class GenerateCommandTest extends CommandTestCase
             '*functions*' => Process::result(output: 'not json'),
         ]);
 
-        $this->artisan('fga:generate')->assertFailed();
+        $this->artisan('melange:generate')->assertFailed();
     }
 
     public function testItFailsWhenMelangeFails(): void
@@ -89,6 +89,6 @@ final class GenerateCommandTest extends CommandTestCase
             '*functions*' => Process::result(errorOutput: 'invalid schema', exitCode: 1),
         ]);
 
-        $this->artisan('fga:generate')->expectsOutputToContain('invalid schema')->assertFailed();
+        $this->artisan('melange:generate')->expectsOutputToContain('invalid schema')->assertFailed();
     }
 }

@@ -55,12 +55,6 @@ must-implement = "Fga\\Exception\\FgaException"
 reason = "Laravel exceptions are final and implement the FGA marker interface."
 
 [[guard.structural.rules]]
-on = "Melange\\Laravel\\Facades\\**"
-target = "class"
-must-be-final = true
-reason = "Facades are final."
-
-[[guard.structural.rules]]
 on = "Melange\\Laravel\\Commands\\**"
 not-on = "Melange\\Laravel\\Commands\\Concerns\\**"
 target = "class"
@@ -75,25 +69,6 @@ must-be = ["trait"]
 reason = "Command concerns are traits."
 
 [[guard.structural.rules]]
-on = "Melange\\Laravel\\Concerns\\**"
-must-be = ["trait"]
-reason = "Concerns contains traits only."
-
-[[guard.structural.rules]]
-on = "Melange\\Laravel\\Policies\\**"
-not-on = "Melange\\Laravel\\Policies\\FgaPolicy"
-target = "class"
-must-be-final = true
-must-extend = "Melange\\Laravel\\Policies\\FgaPolicy"
-reason = "Application policies extend the FGA policy base."
-
-[[guard.structural.rules]]
-on = "Melange\\Laravel\\Policies\\FgaPolicy"
-target = "class"
-must-be-abstract = true
-reason = "The FGA policy base is abstract."
-
-[[guard.structural.rules]]
 on = "Melange\\Laravel\\Generation\\**"
 target = "class"
 must-be-final = true
@@ -106,15 +81,9 @@ must-be-final = true
 must-extend = "Illuminate\\Support\\ServiceProvider"
 reason = "The service provider is final."
 
-[[guard.structural.rules]]
-on = "Melange\\Laravel\\FgaManager"
-target = "class"
-must-be-final = true
-reason = "The FGA manager is final."
-
 [guard.perimeter]
-layering = ["Fga", "Melange", "Melange\\Laravel"]
-layering-reason = "The Laravel bridge may depend on both packages, never the reverse."
+layering = ["Fga", "Fga\\Laravel", "Melange", "Melange\\Laravel"]
+layering-reason = "The Melange integration may depend on FGA and its Laravel base package, never the reverse."
 
 [[guard.perimeter.rules]]
 namespace = "Melange\\Laravel\\"
@@ -122,21 +91,17 @@ permit = [
     "@self",
     "@native",
     "Fga\\**",
+    "Fga\\Laravel\\**",
     "Melange\\**",
     "Psl\\**",
     "Illuminate\\**",
-    "PDO",
-    "PDOException",
     "PHPUnit\\**",
     "config_path",
     "base_path",
     "app_path",
-    "database_path",
-    "app",
     "config",
-    "class_basename",
 ]
-reason = "The Laravel bridge integrates FGA with Laravel."
+reason = "The Melange Laravel bridge integrates FGA with Laravel."
 
 [[guard.perimeter.rules]]
 namespace = "Melange\\Laravel\\Tests\\"

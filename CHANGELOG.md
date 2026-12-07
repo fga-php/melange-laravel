@@ -4,6 +4,46 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-07
+
+### Changed
+
+- Split the backend-neutral Laravel integration into
+  `fga-php/laravel`; this package now depends on it.
+- Keep only the Melange driver, the Melange CLI workflow, and the Melange
+  stubs here.
+- Move the driver configuration under `fga.drivers.melange` and the CLI
+  settings under `fga.drivers.melange.cli`.
+- Rename the Melange commands to `melange:install`, `melange:validate`,
+  `melange:migration`, and `melange:generate`.
+- `melange:install` publishes the base `config/fga.php` from
+  `fga-php/laravel` and copies the Melange schema, CLI configuration, and
+  tuples-view migration.
+
+### Breaking
+
+The public API is a clean break. There are no aliases or method shims.
+
+| Before | After |
+|---|---|
+| `Melange\Laravel\Facades\Fga` | `Fga\Laravel\Facades\Fga` |
+| `Melange\Laravel\Concerns\HasFgaIdentity` | `Fga\Laravel\Concerns\HasFgaIdentity` |
+| `Melange\Laravel\Policies\FgaPolicy` | `Fga\Laravel\Policies\FgaPolicy` |
+| `Melange\Laravel\FgaManager` | `Fga\Laravel\FgaManager` |
+| `fga:install` | `melange:install` |
+| `fga:validate` | `melange:validate` |
+| `fga:migration` | `melange:migration` |
+| `fga:generate` | `melange:generate` |
+| `fga.driver` | `fga.default` |
+| `fga.connection` | `fga.drivers.melange.connection` |
+| `fga.database_schema` | `fga.drivers.melange.database_schema` |
+| `fga.accessible_functions` | `fga.drivers.melange.accessible_functions` |
+| `fga.melange.*` | `fga.drivers.melange.cli.*` |
+| `fga.generate.*` | `fga.drivers.melange.generate.*` |
+
+The generic `fga:check`, `fga:explain`, `fga:list-objects`, and
+`fga:list-subjects` commands remain available from `fga-php/laravel`.
+
 ## [0.2.0] - 2026-12-02
 
 ### Changed

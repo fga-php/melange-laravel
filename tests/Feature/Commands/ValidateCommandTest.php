@@ -19,7 +19,7 @@ final class ValidateCommandTest extends CommandTestCase
             ])),
         ]);
 
-        $this->artisan('fga:validate')->expectsOutputToContain('The schema is valid.')->assertSuccessful();
+        $this->artisan('melange:validate')->expectsOutputToContain('The schema is valid.')->assertSuccessful();
     }
 
     public function testItReportsAnInvalidSchema(): void
@@ -31,7 +31,7 @@ final class ValidateCommandTest extends CommandTestCase
             ])),
         ]);
 
-        $this->artisan('fga:validate')->expectsOutputToContain('undefined reference')->assertFailed();
+        $this->artisan('melange:validate')->expectsOutputToContain('undefined reference')->assertFailed();
     }
 
     public function testItReportsAFailedCommand(): void
@@ -40,7 +40,7 @@ final class ValidateCommandTest extends CommandTestCase
             '*validate*' => Process::result(errorOutput: 'melange not found', exitCode: 1),
         ]);
 
-        $this->artisan('fga:validate')->expectsOutputToContain('melange not found')->assertFailed();
+        $this->artisan('melange:validate')->expectsOutputToContain('melange not found')->assertFailed();
     }
 
     public function testItReportsInvalidJson(): void
@@ -49,6 +49,6 @@ final class ValidateCommandTest extends CommandTestCase
             '*validate*' => Process::result(output: 'not json'),
         ]);
 
-        $this->artisan('fga:validate')->assertFailed();
+        $this->artisan('melange:validate')->assertFailed();
     }
 }

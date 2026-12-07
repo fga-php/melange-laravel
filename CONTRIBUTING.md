@@ -8,8 +8,8 @@
 
 Both PHP versions are supported. Quality checks run on PHP 8.5.
 
-The package dependencies (`fga-php/fga` and `fga-php/melange`) come from
-Packagist. Clone and install this repository:
+The package dependencies (`fga-php/fga`, `fga-php/laravel`, and
+`fga-php/melange`) come from Packagist. Clone and install this repository:
 
 ```bash
 git clone https://github.com/fga-php/melange-laravel.git
@@ -41,9 +41,8 @@ just docker test-all
 - Every PHP file starts with `declare(strict_types=1);`.
 - Follow the Mago PER-CS formatter; run `just fmt`.
 - Keep application-facing behavior typed and covered by Testbench tests.
-- Keep Laravel's conventional folders (`Commands`, `Concerns`, `Exceptions`,
-  `Facades`, `Policies`). Put free functions in feature modules under
-  `Generation`, `Migration`, and `Presentation`.
+- Keep Laravel's conventional folders (`Commands`, `Exceptions`). Put free
+  functions in feature modules under `Generation` and `Migration`.
 - Load module functions through `src/bootstrap.php`.
 - Use functions for stateless constructors, parsers, and transformers. Keep
   methods for stateful services and interface contracts.
@@ -57,7 +56,8 @@ just docker test-all
 - Tests mirror the module layout under `tests/Unit`.
 - Prefer PHP 8.4/8.5 idioms: `new Foo()->bar()`, `#[\Override]`,
   `#[\NoDiscard]` on important results, and native `array_*` helpers.
-- Use `Process::fake()` for command tests; never call the real CLI.
+- Use `Process::fake()` for the Melange CLI command tests; never call the real
+  CLI.
 - Do not commit `composer.lock`, `vendor/`, `var/`, or `.composer-cache/`.
 
 ## License

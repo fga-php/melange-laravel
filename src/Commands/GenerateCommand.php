@@ -28,7 +28,7 @@ final class GenerateCommand extends Command
     use InteractsWithMelange;
 
     #[Override]
-    protected $signature = 'fga:generate';
+    protected $signature = 'melange:generate';
 
     #[Override]
     protected $description = 'Generate PHP relation constants from the Melange schema';
@@ -52,15 +52,15 @@ final class GenerateCommand extends Command
             return self::FAILURE;
         }
 
-        $namespace = config('fga.generate.namespace');
+        $namespace = config('fga.drivers.melange.generate.namespace');
         $namespace = is_string($namespace) ? rtrim($namespace, '\\') : 'App\\FGA\\Generated';
 
         $generated = Generation\relations($report, $namespace);
 
-        $directory = config('fga.generate.path');
+        $directory = config('fga.drivers.melange.generate.path');
         $directory = is_string($directory) ? $directory : base_path('app/FGA/Generated');
 
-        $configPath = config('fga.generate.config_path');
+        $configPath = config('fga.drivers.melange.generate.config_path');
         $configPath = is_string($configPath) ? $configPath : base_path('config/fga-generated.php');
 
         File::ensureDirectoryExists($directory);

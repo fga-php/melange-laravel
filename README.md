@@ -108,8 +108,8 @@ use Fga\Laravel\Policies\FgaPolicy;
 ```
 
 ```php
-Fga::check($user, 'can_read', $document);
-Fga::check($user, 'can_read', 'document:123');
+Fga::allows($user, 'can_read', $document);
+Fga::allows($user, 'can_read', 'document:123');
 ```
 
 Add the trait to models that participate in authorization:
@@ -121,7 +121,7 @@ final class Document extends Model
 }
 ```
 
-The `accessibleBy` scope is available because the Melange checker implements
+The `accessibleBy` scope is available because `Melange\Evaluator` implements
 `Fga\AccessFilter`:
 
 ```php
@@ -149,8 +149,8 @@ final class DocumentPolicy extends FgaPolicy
 ```
 
 See the [`fga-php/laravel` README](https://github.com/fga-php/laravel) for the
-facade, gates, bulk checks, explain/list calls, custom drivers, and testing with
-`Fga::fake()`.
+facade, gates, batch evaluations, searches, explain/expand calls, custom drivers,
+and testing with `Fga::fake()`.
 
 ## Commands
 
@@ -167,8 +167,8 @@ The generic commands live in `fga-php/laravel`:
 | --- | --- |
 | `php artisan fga:check user:alice can_read document:123` | Check one permission. |
 | `php artisan fga:explain user:alice can_read document:123` | Explain a decision. |
-| `php artisan fga:list-objects user:alice can_read document` | List accessible object IDs. |
-| `php artisan fga:list-subjects document:123 can_read user` | List subjects with access. |
+| `php artisan fga:search-resources user:alice can_read document` | Search accessible resources. |
+| `php artisan fga:search-subjects document:123 can_read user` | Search subjects with access. |
 
 ## Testing
 
@@ -177,12 +177,12 @@ Use the in-memory fake from `fga-php/laravel`:
 ```php
 use Fga\Laravel\Facades\Fga;
 
-Fga::fake()->allow($user->fgaObject(), 'can_read', $document->fgaObject());
+Fga::fake()->allow($user->fgaSubject(), 'can_read', $document->fgaResource());
 
-$this->assertTrue(Fga::check($user, 'can_read', $document));
+$this->assertTrue(Fga::allows($user, 'can_read', $document));
 ```
 
-The fake defaults to deny and records checks. The application's tests do not
+The fake defaults to deny and records evaluations. The application's tests do not
 need PostgreSQL when the fake is installed.
 
 ## License

@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-07
+
+### Changed
+
+- Require `fga-php/fga` `^0.3.0`, `fga-php/laravel` `^0.2.0`, and
+  `fga-php/melange` `^0.3.0`.
+- Register `Melange\Evaluator` instead of `Melange\Checker`.
+- Update the generic command names to `fga:search-resources` and
+  `fga:search-subjects`; `--after` is now `--cursor`.
+- Document `Fga::allows()`/`Fga::evaluate()`, batch evaluations, contextual
+  tuples, and the `Fga\Evaluator` capabilities.
+
+### Breaking
+
+- The Melange driver now implements `Fga\Evaluator`, `Fga\SubjectSearcher`,
+  `Fga\ResourceSearcher`, `Fga\Explainer`, `Fga\Expander`, and
+  `Fga\AccessFilter` from `fga-php/fga` `0.3.0`.
+- `Melange\Laravel` no longer refers to `Fga\Checker` or `Fga\ObjectRef`.
+
 ## [0.3.0] - 2026-12-07
 
 ### Changed

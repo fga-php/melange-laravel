@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Melange\Laravel\Tests\Feature;
 
 use Fga\AccessFilter;
-use Fga\Checker;
+use Fga\Evaluator;
 use Fga\Laravel\Facades\Fga;
 use Fga\Laravel\FgaManager;
 use Fga\Laravel\FgaServiceProvider;
@@ -21,10 +21,10 @@ final class ServiceProviderTest extends TestCase
     public function testItRegistersTheMelangeDriver(): void
     {
         self::assertInstanceOf(FgaManager::class, $this->app->make(FgaManager::class));
-        self::assertInstanceOf(Melange\Checker::class, $this->app->make(Checker::class));
-        self::assertInstanceOf(Melange\Checker::class, $this->app->make('fga'));
-        self::assertInstanceOf(Melange\Checker::class, $this->app->make(AccessFilter::class));
-        self::assertInstanceOf(Melange\Checker::class, Fga::driver('melange'));
+        self::assertInstanceOf(Melange\Evaluator::class, $this->app->make(Evaluator::class));
+        self::assertInstanceOf(Melange\Evaluator::class, $this->app->make('fga'));
+        self::assertInstanceOf(Melange\Evaluator::class, $this->app->make(AccessFilter::class));
+        self::assertInstanceOf(Melange\Evaluator::class, Fga::driver('melange'));
     }
 
     public function testItMergesTheMelangeDriverConfiguration(): void

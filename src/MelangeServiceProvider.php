@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Melange\Laravel;
 
-use Fga\Checker;
+use Fga\Evaluator;
 use Fga\Laravel\FgaManager;
 use Illuminate\Contracts\Config\Repository;
 use Illuminate\Contracts\Foundation\Application;
@@ -37,7 +37,7 @@ final class MelangeServiceProvider extends ServiceProvider
         }
 
         $registerDriver = static function (FgaManager $manager): void {
-            $manager->extend('melange', static function (Application $app, array $config): Checker {
+            $manager->extend('melange', static function (Application $app, array $config): Evaluator {
                 $connectionName = $config['connection'] ?? null;
                 $database = $app->make('db');
 
@@ -56,7 +56,7 @@ final class MelangeServiceProvider extends ServiceProvider
                     is_array($generatedFunctions) ? $generatedFunctions : [],
                 );
 
-                return new Melange\Checker($connection->getPdo(), Melange\Config\of(
+                return new Melange\Evaluator($connection->getPdo(), Melange\Config\of(
                     is_string($schema) ? $schema : '',
                     $accessible,
                 ));

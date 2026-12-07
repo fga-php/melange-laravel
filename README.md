@@ -177,7 +177,7 @@ Use the in-memory fake from `fga-php/laravel`:
 ```php
 use Fga\Laravel\Facades\Fga;
 
-Fga::fake()->allow($user->fgaSubject(), 'can_read', $document->fgaResource());
+Fga::fake()->allow($user->fgaSubject(), Fga\Action\of('can_read'), $document->fgaResource());
 
 $this->assertTrue(Fga::allows($user, 'can_read', $document));
 ```

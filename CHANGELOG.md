@@ -4,15 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-### Changed
-
-- Refined PHPDoc return types for generated relation/config files and migration helpers.
-
 ## [0.5.0] - 2026-12-07
 
 ### Changed
 
 - Require `fga-php/melange` `^0.4.0`.
+- Refined PHPDoc return types for generated relation/config files and migration helpers.
 - Construct `Melange\Client` instead of `Melange\Evaluator`.
 - Document the `Melange\Client` concrete class while keeping `Fga\Evaluator`
   as the container-facing contract.

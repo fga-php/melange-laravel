@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Refined PHPDoc return types for generated relation/config files and migration helpers.
+
 ## [0.4.0] - 2026-12-07
 
 ### Changed

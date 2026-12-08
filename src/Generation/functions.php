@@ -70,7 +70,7 @@ function from_report(mixed $report): RelationReport
  * Generate the relation constants class and the generated config file.
  *
  * @param array<array-key, mixed> $report
- * @return array{class: string, config: string}
+ * @return array{class: non-empty-string, config: non-empty-string}
  *
  * @api
  */
@@ -86,6 +86,8 @@ function relations(array $report, string $namespace): array
 
 /**
  * @internal
+ *
+ * @return non-empty-string
  */
 function class_file(string $namespace, RelationReport $relations): string
 {
@@ -96,7 +98,7 @@ function class_file(string $namespace, RelationReport $relations): string
 
     $constantBlock = $lines === [] ? '' : implode("\n", $lines) . "\n\n";
 
-    return (
+    return Type\non_empty_string()->assert(
         "<?php\n\n"
         . "declare(strict_types=1);\n\n"
         . 'namespace '
@@ -112,7 +114,7 @@ function class_file(string $namespace, RelationReport $relations): string
         . '    public const array ACCESSIBLE_FUNCTIONS = '
         . namespace\export($relations->nested)
         . ";\n"
-        . "}\n"
+        . "}\n",
     );
 }
 
@@ -120,17 +122,18 @@ function class_file(string $namespace, RelationReport $relations): string
  * @internal
  *
  * @param array<string, string> $accessible
+ * @return non-empty-string
  */
 function config_file(array $accessible): string
 {
-    return (
+    return Type\non_empty_string()->assert(
         "<?php\n\n"
         . "declare(strict_types=1);\n\n"
         . "return [\n"
         . "    'accessible_functions' => "
         . namespace\indent(namespace\export($accessible))
         . ",\n"
-        . "];\n"
+        . "];\n",
     );
 }
 

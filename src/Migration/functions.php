@@ -6,6 +6,7 @@ namespace Melange\Laravel\Migration;
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
+use Psl\Type;
 
 use function date;
 use function rtrim;
@@ -14,6 +15,8 @@ use function str_contains;
 
 /**
  * Render a standard Laravel migration from Melange up/down SQL.
+ *
+ * @return non-empty-string
  *
  * @api
  */
@@ -29,7 +32,7 @@ function render(string $up, string $down): string
         ? "        // The Melange generator did not emit down SQL.\n"
         : "        DB::unprepared(<<<'" . $downMarker . "'\n" . $down . "\n" . $downMarker . ");\n";
 
-    return (
+    return Type\non_empty_string()->assert(
         "<?php\n\n"
         . "declare(strict_types=1);\n\n"
         . "use Illuminate\\Database\\Migrations\\Migration;\n"
@@ -50,12 +53,14 @@ function render(string $up, string $down): string
         . "    {\n"
         . $downBody
         . "    }\n"
-        . "};\n"
+        . "};\n",
     );
 }
 
 /**
  * Write a migration file and return its path.
+ *
+ * @return non-empty-string
  *
  * @api
  */
@@ -76,14 +81,18 @@ function write(string $directory, string $name, string $content): string
 
     File::put($path, $content);
 
-    return $path;
+    return Type\non_empty_string()->assert($path);
 }
 
 /**
  * @internal
+ *
+ * @return non-empty-string
  */
 function marker(string $sql, string $marker): string
 {
+    $marker = Type\non_empty_string()->assert($marker);
+
     while (str_contains($sql, $marker)) {
         $marker .= '_';
     }

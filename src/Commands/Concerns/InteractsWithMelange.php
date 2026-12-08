@@ -6,6 +6,7 @@ namespace Melange\Laravel\Commands\Concerns;
 
 use Illuminate\Contracts\Process\ProcessResult;
 use Illuminate\Support\Facades\Process;
+use Psl\Type;
 
 use function base_path;
 use function config;
@@ -42,6 +43,9 @@ trait InteractsWithMelange
         return Process::path(base_path())->timeout(120)->run(implode(' ', $command));
     }
 
+    /**
+     * @return non-empty-string
+     */
     protected function melangeBinary(): string
     {
         $binary = config('fga.drivers.melange.cli.binary');
@@ -56,13 +60,19 @@ trait InteractsWithMelange
         return is_string($schema) ? $schema : base_path('melange/schema.fga');
     }
 
+    /**
+     * @return non-empty-string|null
+     */
     protected function melangeConfig(): ?string
     {
         $config = config('fga.drivers.melange.cli.config');
 
-        return is_string($config) && is_file($config) ? $config : null;
+        return is_string($config) && is_file($config) ? Type\non_empty_string()->assert($config) : null;
     }
 
+    /**
+     * @return non-empty-string
+     */
     protected function melangeError(ProcessResult $result): string
     {
         $error = trim($result->errorOutput());
@@ -72,6 +82,6 @@ trait InteractsWithMelange
 
         $output = trim($result->output());
 
-        return $output !== '' ? $output : 'The Melange command failed.';
+        return Type\non_empty_string()->assert($output !== '' ? $output : 'The Melange command failed.');
     }
 }

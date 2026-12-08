@@ -56,7 +56,7 @@ final class MelangeServiceProvider extends ServiceProvider
                     is_array($generatedFunctions) ? $generatedFunctions : [],
                 );
 
-                return new Melange\Evaluator($connection->getPdo(), Melange\Config\of(
+                return new Melange\Client($connection->getPdo(), Melange\Config\of(
                     is_string($schema) ? $schema : '',
                     $accessible,
                 ));

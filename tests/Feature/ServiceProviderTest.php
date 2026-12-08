@@ -21,10 +21,10 @@ final class ServiceProviderTest extends TestCase
     public function testItRegistersTheMelangeDriver(): void
     {
         self::assertInstanceOf(FgaManager::class, $this->app->make(FgaManager::class));
-        self::assertInstanceOf(Melange\Evaluator::class, $this->app->make(Evaluator::class));
-        self::assertInstanceOf(Melange\Evaluator::class, $this->app->make('fga'));
-        self::assertInstanceOf(Melange\Evaluator::class, $this->app->make(AccessFilter::class));
-        self::assertInstanceOf(Melange\Evaluator::class, Fga::driver('melange'));
+        self::assertInstanceOf(Melange\Client::class, $this->app->make(Evaluator::class));
+        self::assertInstanceOf(Melange\Client::class, $this->app->make('fga'));
+        self::assertInstanceOf(Melange\Client::class, $this->app->make(AccessFilter::class));
+        self::assertInstanceOf(Melange\Client::class, Fga::driver('melange'));
     }
 
     public function testItMergesTheMelangeDriverConfiguration(): void

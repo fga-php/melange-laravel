@@ -121,7 +121,7 @@ final class Document extends Model
 }
 ```
 
-The `accessibleBy` scope is available because `Melange\Evaluator` implements
+The `accessibleBy` scope is available because `Melange\Client` implements
 `Fga\AccessFilter`:
 
 ```php

@@ -105,6 +105,8 @@ publish or edit the values you want to override.
 `melange:migrate` reads that connection's configuration and passes a PostgreSQL
 connection string to the Melange CLI, so keep database credentials out of
 `melange.yaml`. Use `--database=` on the command to target another connection.
+If a database needs a connection string that Laravel cannot express, run
+`melange migrate --db ...` directly.
 
 With a custom `database_schema`, include it in the connection's `search_path`
 (for example `'search_path' => 'authz,public'` in `config/database.php`): the

@@ -8,8 +8,9 @@ return [
             'driver' => 'melange',
 
             /*
-             | The database connection used by the Melange checker. Null uses
-             | the application's default connection. Melange requires PostgreSQL.
+             | The database connection used by the Melange checker and the
+             | `melange:migrate` command. Null uses the application's default
+             | connection. Melange requires PostgreSQL.
              */
             'connection' => env('FGA_DB_CONNECTION'),
 

@@ -83,6 +83,7 @@ final class MelangeServiceProvider extends ServiceProvider
             $this->commands([
                 Commands\InstallCommand::class,
                 Commands\ValidateCommand::class,
+                Commands\MigrateCommand::class,
                 Commands\MigrationCommand::class,
                 Commands\GenerateCommand::class,
             ]);

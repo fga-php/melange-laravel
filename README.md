@@ -11,8 +11,9 @@ synchronization: permissions come from a `melange_tuples` view over your tables.
 This package adds:
 
 - the `melange` driver for the FGA manager;
-- `melange:install`, `melange:validate`, `melange:migration`, and
+- `melange:install`, `melange:validate`, `melange:migrate`, and
   `melange:generate`;
+- `melange:migration` for teams that commit generated SQL migrations;
 - the Melange schema, CLI configuration, and tuples-view stubs.
 
 The generic facade, model trait, policy base class, gates, and `fga:*` commands
@@ -44,17 +45,24 @@ This writes:
 - `melange.yaml`
 - a `create_melange_tuples_view` migration
 
-Edit the schema and the tuples view, then generate the SQL functions:
+Edit the schema and the tuples view, then apply them:
 
 ```bash
 php artisan melange:validate
-php artisan melange:migration
 php artisan migrate
+php artisan melange:migrate
 ```
 
-`melange:migration` wraps `melange generate migration` into a standard Laravel
-migration, so `php artisan migrate` remains the only migration runner and the
-generated SQL is reviewed with the rest of your code.
+`php artisan migrate` creates the `melange_tuples` view and your application
+tables. `melange:migrate` calls `melange migrate` against the same Laravel
+connection and installs the compiled functions directly. Melange records the
+applied schema in `melange_migrations`, skips unchanged schemas, and cleans up
+functions from removed relations. There is no generated SQL to commit.
+
+If your team requires the generated SQL in version control, use
+`php artisan melange:migration` instead of `melange:migrate`, review the
+generated file in `database/migrations`, and apply it with `php artisan
+migrate`. Pick one strategy per database; do not mix them.
 
 ## Configuration
 
@@ -92,6 +100,11 @@ return [
 
 The driver defaults are merged by the service provider; you only need to
 publish or edit the values you want to override.
+
+`connection` is used by both the runtime client and `melange:migrate`.
+`melange:migrate` reads that connection's configuration and passes a PostgreSQL
+connection string to the Melange CLI, so keep database credentials out of
+`melange.yaml`. Use `--database=` on the command to target another connection.
 
 With a custom `database_schema`, include it in the connection's `search_path`
 (for example `'search_path' => 'authz,public'` in `config/database.php`): the
@@ -158,8 +171,15 @@ and testing with `Fga::fake()`.
 | --- | --- |
 | `php artisan melange:install` | Publish config, schema, CLI config, and the tuples view. |
 | `php artisan melange:validate` | Validate the OpenFGA schema. |
-| `php artisan melange:migration` | Generate a Laravel migration from the schema. |
+| `php artisan melange:migrate` | Apply the schema with the built-in Melange migration. |
+| `php artisan melange:migration` | Generate a Laravel migration for committed SQL (advanced). |
 | `php artisan melange:generate` | Generate relation constants and accessible function names. |
+
+`melange:migrate` accepts `--database=`, `--dry-run`, `--reapply`,
+`--if-deployed-checksum=`, and `--force` (the production confirmation flag).
+`--reapply` maps to Melange's `--force` and can drop dependent views or
+policies with `CASCADE`; use it only when you intend to re-apply or remove
+functions.
 
 The generic commands live in `fga-php/laravel`:
 

@@ -8,10 +8,17 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Psl\Type;
 
+use function array_filter;
+use function array_first;
 use function date;
+use function implode;
+use function is_array;
+use function is_scalar;
+use function is_string;
 use function rtrim;
 use function sprintf;
 use function str_contains;
+use function str_replace;
 
 /**
  * Render a standard Laravel migration from Melange up/down SQL.
@@ -55,6 +62,52 @@ function render(string $up, string $down): string
         . "    }\n"
         . "};\n",
     );
+}
+
+/**
+ * Build a lib/pq keyword/value DSN from a Laravel PostgreSQL connection config.
+ *
+ * The password is deliberately omitted. Callers pass it to the Melange process
+ * as PGPASSWORD so it does not appear in the process arguments.
+ *
+ * @param array<array-key, mixed> $config
+ *
+ * @return non-empty-string
+ *
+ * @internal
+ */
+function dsn(array $config): string
+{
+    $quote = static fn(string $value): string => "'" . str_replace(['\\', "'"], ['\\\\', "\\'"], $value) . "'";
+
+    $parts = [];
+    $add = static function (string $key, mixed $value) use (&$parts, $quote): void {
+        if (!is_scalar($value) || (string) $value === '') {
+            return;
+        }
+
+        $parts[] = $key . '=' . $quote((string) $value);
+    };
+
+    $host = $config['host'] ?? null;
+    if (is_array($host)) {
+        $host = array_first(array_filter($host, is_string(...))) ?? null;
+    }
+
+    $sslmode = $config['sslmode'] ?? null;
+
+    $add('host', $host);
+    $add('port', $config['port'] ?? null);
+    $add('dbname', $config['database'] ?? null);
+    $add('user', $config['username'] ?? null);
+    $add('sslmode', is_string($sslmode) && $sslmode !== '' ? $sslmode : 'prefer');
+    $add('sslcert', $config['sslcert'] ?? null);
+    $add('sslkey', $config['sslkey'] ?? null);
+    $add('sslrootcert', $config['sslrootcert'] ?? null);
+    $add('connect_timeout', $config['connect_timeout'] ?? null);
+    $add('application_name', $config['application_name'] ?? null);
+
+    return Type\non_empty_string()->assert(implode(' ', $parts));
 }
 
 /**

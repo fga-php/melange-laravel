@@ -47,7 +47,9 @@ final class InstallCommand extends Command
 
         $this->components->info('Melange files installed. Edit melange/schema.fga and the tuples view migration next.');
         $this->line('  Run `php artisan melange:validate` after editing the schema.');
-        $this->line('  Run `php artisan melange:migration` to generate the SQL migration.');
+        $this->line('  Run `php artisan migrate` to create the tuples view.');
+        $this->line('  Run `php artisan melange:migrate` to install the compiled functions.');
+        $this->line('  Use `php artisan melange:migration` only when you commit generated SQL migrations.');
 
         return self::SUCCESS;
     }

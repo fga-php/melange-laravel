@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- Add `melange:migrate`, which runs the built-in `melange migrate` workflow
+  against the configured Laravel PostgreSQL connection. It is now the
+  recommended default.
+- Support `--database=`, `--dry-run`, `--reapply`,
+  `--if-deployed-checksum=`, and Laravel's `--force` production confirmation.
+
+### Changed
+
+- `melange:install` now recommends `melange:migrate`. `melange:migration`
+  remains available for teams that commit generated SQL migrations.
+
 ## [0.5.0] - 2026-12-07
 
 ### Changed

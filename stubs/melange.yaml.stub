@@ -1,4 +1,5 @@
 # Melange reads the OpenFGA schema from this file.
-# The artisan commands pass the Laravel database connection explicitly, so no
+# `php artisan melange:migrate` supplies the Laravel database connection, so no
 # database URL is needed here.
+# For committed SQL migrations, use `php artisan melange:migration` instead.
 schema: melange/schema.fga

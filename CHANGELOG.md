@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-09
+
 ### Added
 
 - Add `melange:migrate`, which runs the built-in `melange migrate` workflow
@@ -11,6 +13,8 @@ All notable changes to this project will be documented in this file.
   recommended default.
 - Support `--database=`, `--dry-run`, `--reapply`,
   `--if-deployed-checksum=`, and Laravel's `--force` production confirmation.
+- Document built-in migrations as the default path and external migrations as
+  the advanced path.
 
 ### Changed
 

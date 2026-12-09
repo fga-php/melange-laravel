@@ -35,6 +35,18 @@ final class ConnectionStringTest extends TestCase
         self::assertStringNotContainsString('replica', $dsn);
     }
 
+    public function testItUsesTheFirstPortFromAnArray(): void
+    {
+        $dsn = Melange\Laravel\Migration\dsn([
+            'host' => 'localhost',
+            'port' => ['5432', '5433'],
+            'database' => 'app',
+        ]);
+
+        self::assertStringContainsString("port='5432'", $dsn);
+        self::assertStringNotContainsString('5433', $dsn);
+    }
+
     public function testItKeepsExplicitSslSettings(): void
     {
         $dsn = Melange\Laravel\Migration\dsn([

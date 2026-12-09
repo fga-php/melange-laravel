@@ -94,10 +94,15 @@ function dsn(array $config): string
         $host = array_first(array_filter($host, is_string(...))) ?? null;
     }
 
+    $port = $config['port'] ?? null;
+    if (is_array($port)) {
+        $port = array_first(array_filter($port, is_scalar(...))) ?? null;
+    }
+
     $sslmode = $config['sslmode'] ?? null;
 
     $add('host', $host);
-    $add('port', $config['port'] ?? null);
+    $add('port', $port);
     $add('dbname', $config['database'] ?? null);
     $add('user', $config['username'] ?? null);
     $add('sslmode', is_string($sslmode) && $sslmode !== '' ? $sslmode : 'prefer');

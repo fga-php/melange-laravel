@@ -157,6 +157,18 @@ final class MigrateCommandTest extends CommandTestCase
         ));
     }
 
+    public function testForceOnlyConfirmsTheProductionRun(): void
+    {
+        Process::fake(static fn(): ProcessResult => Process::result(output: 'ok'));
+
+        $this->artisan('melange:migrate', ['--force' => true])->assertSuccessful();
+
+        Process::assertRan(static fn(PendingProcess $process): bool => !str_contains(
+            self::command($process),
+            '--force',
+        ));
+    }
+
     public function testItPassesTheDeployedChecksumGuard(): void
     {
         Process::fake(static fn(): ProcessResult => Process::result(output: 'ok'));

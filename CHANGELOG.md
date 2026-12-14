@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-14
+
+### Changed
+
+- Require `fga-php/laravel` `^0.4.0`.
+- Document zero-config gate interception and plain Laravel policies in place of
+  `FgaPolicy` and `fga.gates`.
+
 ## [0.7.0] - 2026-12-14
 
 ### Changed

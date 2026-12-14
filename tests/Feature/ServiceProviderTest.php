@@ -9,7 +9,6 @@ use Fga\Evaluator;
 use Fga\Laravel\Facades\Fga;
 use Fga\Laravel\FgaManager;
 use Fga\Laravel\FgaServiceProvider;
-use Illuminate\Support\Facades\Gate;
 use Melange;
 use Melange\Laravel\MelangeServiceProvider;
 use Melange\Laravel\Tests\TestCase;
@@ -34,9 +33,9 @@ final class ServiceProviderTest extends TestCase
         self::assertSame('', config('fga.drivers.melange.database_schema'));
     }
 
-    public function testItRegistersConfiguredGates(): void
+    public function testItUsesTheDefaultGateInterceptionConfiguration(): void
     {
-        self::assertTrue(Gate::has('can_read'));
+        self::assertTrue(config('fga.gate_interception'));
     }
 
     public function testItPublishesTheBaseConfigurationAndMelangeStubs(): void

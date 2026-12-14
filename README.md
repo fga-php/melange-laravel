@@ -16,7 +16,7 @@ This package adds:
 - `melange:migration` for teams that commit generated SQL migrations;
 - the Melange schema, CLI configuration, and tuples-view stubs.
 
-The generic facade, model trait, policy base class, gates, and `fga:*` commands
+The generic facade, model trait, gate interception, and `fga:*` commands
 live in `fga-php/laravel`, which this package requires automatically.
 
 ## Requirements
@@ -89,10 +89,7 @@ return [
         ],
     ],
 
-    'gates' => [
-        'can_read' => 'can_read',
-        'can_write' => 'can_write',
-    ],
+    'gate_interception' => true,
 
     'subject_type' => 'user',
 ];
@@ -114,12 +111,11 @@ generated function bodies resolve `melange_tuples` through the search path.
 
 ## Usage
 
-Use the generic FGA facade, trait, and policy from `fga-php/laravel`:
+Use the generic FGA facade and trait from `fga-php/laravel`:
 
 ```php
 use Fga\Laravel\Facades\Fga;
 use Fga\Laravel\Concerns\HasFgaIdentity;
-use Fga\Laravel\Policies\FgaPolicy;
 ```
 
 ```php
@@ -146,26 +142,41 @@ $documents = Document::query()
     ->paginate();
 ```
 
-Policies stay explicit:
+Gate checks delegate to FGA automatically when no explicit gate or policy method
+handles the ability, using the ability name as the action:
 
 ```php
-final class DocumentPolicy extends FgaPolicy
-{
-    public function view(User $user, Document $document): bool
-    {
-        return $this->allows($user, 'can_read', $document);
-    }
+use Illuminate\Support\Facades\Gate;
 
+Gate::forUser($user)->allows('can_read', $document);
+$user->can('can_read', $document);
+```
+
+```blade
+@can('can_read', $document)
+    <a href="{{ route('documents.show', $document) }}">Open</a>
+@endcan
+```
+
+Guests are evaluated as the wildcard subject for `fga.subject_type` (`user:*` by
+default), so wildcard grants apply to public access. Write a plain Laravel policy
+only when you need local rules around FGA:
+
+```php
+use Fga\Laravel\Facades\Fga;
+
+final class DocumentPolicy
+{
     public function update(User $user, Document $document): bool
     {
-        return $this->allows($user, 'can_write', $document);
+        return $document->isDraft() && Fga::allows($user, 'can_write', $document);
     }
 }
 ```
 
 See the [`fga-php/laravel` README](https://github.com/fga-php/laravel) for the
-facade, gates, batch evaluations, searches, explain/expand calls, custom drivers,
-and testing with `Fga::fake()`.
+facade, gate interception, batch evaluations, searches, explain/expand calls,
+custom drivers, and testing with `Fga::fake()`.
 
 ## Commands
 

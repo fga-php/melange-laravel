@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-14
+
+### Changed
+
+- Require `fga-php/fga` `^0.4.0`, `fga-php/laravel` `^0.3.0`, and
+  `fga-php/melange` `^0.5.0`.
+
 ## [0.6.0] - 2026-12-09
 
 ### Added
